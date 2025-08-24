@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talent Acquisition Coordinator - Job Description</title>
-    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1756011354/ChatGPT_Image_Jun_5_2025_09_54_1_-fotor-2025071613146_2_caesbs.png">
+    <title>Paragon Milano - Job Description</title>
+    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png">
     <style>
         * {
             margin: 0;
@@ -33,6 +33,17 @@
         .main-content {
             background: white;
         }
+        
+        .job-header {
+            margin-bottom: 30px;
+        }
+        
+        .published-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
 
         .sidebar {
             background: #f8f9fa;
@@ -49,13 +60,19 @@
             font-size: 2.2rem;
             font-weight: 300;
             color: #000000;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: left;
         }
 
-        .job-info {
+        .job-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+        }
+
+        .job-info-list li {
             margin-bottom: 20px;
             display: flex;
             flex-direction: column;
@@ -80,6 +97,13 @@
             letter-spacing: 0.3px;
             text-align: left;
             width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .job-info-value img {
+            filter: invert(1);
         }
 
         .apply-btn {
@@ -225,16 +249,15 @@
                 text-align: left;
             }
         }
-
-        .text-left { text-align: left !important; }
-        .text-center { text-align: center !important; }
-        .text-justify { text-align: justify !important; }
     </style>
 </head>
 <body>
     <div class="container">
         <main class="main-content">
-            <h1 class="job-title-main" id="job-title-main">About the job</h1>
+            <div class="job-header">
+                <div class="published-date" id="published-date"></div>
+                <h1 class="job-title-main" id="job-title-main">About the job</h1>
+            </div>
             
             <div class="section">
                 <div class="section-content" id="about-section">
@@ -268,46 +291,40 @@
 
         <aside class="sidebar">
             <div class="sidebar-content">
-                <div class="job-info">
-                    <div class="job-info-title">Job Title</div>
-                    <div class="job-info-value" id="sidebar-title"></div>
-                </div>
-                
-                <div class="job-info">
-                    <div class="job-info-title">Employment Type</div>
-                    <div class="job-info-value" id="sidebar-employment"></div>
-                </div>
-                
-                <div class="job-info">
-                    <div class="job-info-title">Country</div>
-                    <div class="job-info-value" id="sidebar-country"></div>
-                </div>
-                
-                <div class="job-info">
-                    <div class="job-info-title">City</div>
-                    <div class="job-info-value" id="sidebar-city"></div>
-                </div>
-                
-                <div class="job-info">
-                    <div class="job-info-title">Department</div>
-                    <div class="job-info-value" id="sidebar-department"></div>
-                </div>
-                
-                <div class="job-info">
-                    <div class="job-info-title">Experience Required</div>
-                    <div class="job-info-value" id="sidebar-experience"></div>
-                </div>
-                
-                <div class="info-divider">
-                    <div class="job-info">
-                        <div class="job-info-title">Publication Date</div>
-                        <div class="job-info-value" id="sidebar-publication"></div>
-                    </div>
-                </div>
+                <ul class="job-info-list" id="sidebar-info-list">
+                    <li>
+                        <div class="job-info-title">Job Title</div>
+                        <div class="job-info-value" id="sidebar-title"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">Contract Type</div>
+                        <div class="job-info-value" id="sidebar-contract-type"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">Work Schedule</div>
+                        <div class="job-info-value" id="sidebar-work-schedule"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">Department</div>
+                        <div class="job-info-value" id="sidebar-department"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">Country</div>
+                        <div class="job-info-value" id="sidebar-country"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">City</div>
+                        <div class="job-info-value" id="sidebar-city"></div>
+                    </li>
+                    <li>
+                        <div class="job-info-title">Experience Required</div>
+                        <div class="job-info-value" id="sidebar-experience"></div>
+                    </li>
+                </ul>
                 
                 <a href="#" class="apply-btn" id="apply-now-btn">APPLY NOW</a>
                 
-                <button class="action-btn" onclick="window.location.href='/#jobs-section'">
+                <button class="action-btn" onclick="window.location.href='/'">
                     <span>←</span>
                     <span>Return to Search Results</span>
                 </button>
@@ -319,7 +336,7 @@
         document.addEventListener('DOMContentLoaded', async () => {
             const params = new URLSearchParams(window.location.search);
             const jobId = parseInt(params.get('id'));
-
+            
             if (!jobId) {
                 document.querySelector('.main-content').innerHTML = '<h1>Job not found</h1>';
                 return;
@@ -334,6 +351,7 @@
                     document.title = `${job.title} - Job Description`;
                     
                     // Main content
+                    document.getElementById('published-date').textContent = `Published on ${job.publicationDate}`;
                     document.getElementById('job-title-main').textContent = job.title;
                     document.getElementById('about-section').innerHTML = `<p class="justified-text">${job.about}</p>`;
                     
@@ -344,13 +362,13 @@
                     profileList.innerHTML = job.profile.map(p => `<li>${p}</li>`).join('');
 
                     // Sidebar
-                    document.getElementById('sidebar-title').textContent = job.title;
-                    document.getElementById('sidebar-employment').textContent = job.employmentType;
-                    document.getElementById('sidebar-country').textContent = job.country;
-                    document.getElementById('sidebar-city').textContent = job.city;
-                    document.getElementById('sidebar-department').textContent = job.department;
-                    document.getElementById('sidebar-experience').textContent = job.experienceRequired;
-                    document.getElementById('sidebar-publication').textContent = job.publicationDate;
+                    document.getElementById('sidebar-title').innerHTML = `<span><img src="https://www.svgrepo.com/show/528576/briefcase.svg" width="16" height="16"></span> ${job.title}`;
+                    document.getElementById('sidebar-contract-type').innerHTML = `<span><img src="https://www.svgrepo.com/show/528574/file-text-2.svg" width="16" height="16"></span> ${job.contractType}`;
+                    document.getElementById('sidebar-work-schedule').innerHTML = `<span><img src="https://www.svgrepo.com/show/528570/clock.svg" width="16" height="16"></span> ${job.workSchedule}`;
+                    document.getElementById('sidebar-department').innerHTML = `<span><img src="https://www.svgrepo.com/show/528576/briefcase.svg" width="16" height="16"></span> ${job.department}`;
+                    document.getElementById('sidebar-country').innerHTML = `<span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"></span> ${job.country}`;
+                    document.getElementById('sidebar-city').innerHTML = `<span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"></span> ${job.city}`;
+                    document.getElementById('sidebar-experience').innerHTML = `<span><img src="https://www.svgrepo.com/show/528384/star.svg" width="16" height="16"></span> ${job.experienceRequired}`;
 
                     // Apply button link
                     document.getElementById('apply-now-btn').href = `apply.html?position=${encodeURIComponent(job.title)}`;
@@ -365,8 +383,4 @@
         });
     </script>
 </body>
-
 </html>
-
-
-
