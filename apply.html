@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Fashion Careers Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .form-container {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .section {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .section-header:hover {
+            background-color: #f0f0f0;
+        }
+
+        .section-number {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #666666;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 15px;
+            background: white;
+        }
+
+        .section-number.completed {
+            background: #000000;
+            border-color: #000000;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            padding: 30px 25px;
+            background: white;
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            appearance: none;
+            padding-right: 40px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #cccccc;
+            border-radius: 4px;
+            padding: 40px 20px;
+            text-align: center;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-area:hover {
+            border-color: #000000;
+            background: #f5f5f5;
+        }
+
+        .file-upload-area.has-files {
+            border-color: #333333;
+            background: #f9f9f9;
+        }
+
+        .upload-icon {
+            font-size: 24px;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 5px;
+        }
+
+        .upload-subtext {
+            font-size: 12px;
+            color: #999999;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .selected-file {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .file-icon {
+            margin-right: 8px;
+            color: #666666;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin: 25px 0;
+        }
+
+        .checkbox-input {
+            margin-right: 12px;
+            margin-top: 3px;
+            transform: scale(1.1);
+        }
+
+        .checkbox-label {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555555;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .submit-section {
+            padding: 30px 25px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .submit-btn {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #333333;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #000000;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Company Logo" class="logo">
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form class="form-container" id="applicationForm">
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(0)">
+                    <div class="section-number" id="section-0">1</div>
+                    <div class="section-title">Personal Information</div>
+                </div>
+                <div class="section-content active" id="content-0">
+                    <div class="form-group">
+                        <label class="form-label">Name *</label>
+                        <input type="text" class="form-input" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-input" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-input" name="phone" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Position Sought *</label>
+                            <input type="text" class="form-input" name="position" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Years of Experience *</label>
+                            <select class="form-select" name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="0-2">0-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Why do you want to work with us? *</label>
+                        <textarea class="form-textarea" name="motivation" required placeholder="Tell us about your passion for luxury fashion and why you want to join our team..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(1)">
+                    <div class="section-number" id="section-1">2</div>
+                    <div class="section-title">Experience</div>
+                </div>
+                <div class="section-content" id="content-1">
+                    <div class="form-group">
+                        <label class="form-label">Previous Work Experience</label>
+                        <textarea class="form-textarea" name="workExperience" placeholder="Describe your relevant work experience in luxury fashion or related fields..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Key Skills and Expertise</label>
+                        <textarea class="form-textarea" name="skills" placeholder="List your key skills, software proficiency, languages, certifications..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(2)">
+                    <div class="section-number" id="section-2">3</div>
+                    <div class="section-title">CV</div>
+                </div>
+                <div class="section-content" id="content-2">
+                    <div class="form-group">
+                        <label class="form-label">Upload Resume/CV *</label>
+                        <div class="file-upload-area" onclick="document.getElementById('cv-file').click()">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Choose File</div>
+                            <div class="upload-subtext">PDF or DOC format, maximum 5MB</div>
+                            <input type="file" id="cv-file" class="file-input" name="cvFile" accept=".pdf,.doc,.docx" required>
+                        </div>
+                        <div id="cv-selected"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(3)">
+                    <div class="section-number" id="section-3">4</div>
+                    <div class="section-title">Additional Documents</div>
+                </div>
+                <div class="section-content" id="content-3">
+                    <div class="form-group">
+                        <label class="form-label">Cover Letter</label>
+                        <div class="file-upload-area" onclick="document.getElementById('cover-letter').click()">
+                            <div class="upload-icon">📝</div>
+                            <div class="upload-text">Choose File</div>
+                            <div class="upload-subtext">PDF or DOC format, maximum 5MB</div>
+                            <input type="file" id="cover-letter" class="file-input" name="coverLetter" accept=".pdf,.doc,.docx">
+                        </div>
+                        <div id="cover-selected"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Portfolio</label>
+                        <div class="file-upload-area" onclick="document.getElementById('portfolio').click()">
+                            <div class="upload-icon">🖼️</div>
+                            <div class="upload-text">Choose Files</div>
+                            <div class="upload-subtext">Images or PDF, multiple files allowed, maximum 10MB each</div>
+                            <input type="file" id="portfolio" class="file-input" name="portfolio" accept=".pdf,.jpg,.jpeg,.png,.gif" multiple>
+                        </div>
+                        <div id="portfolio-selected"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(4)">
+                    <div class="section-number" id="section-4">5</div>
+                    <div class="section-title">Privacy Policy & Data Protection</div>
+                </div>
+                <div class="section-content" id="content-4">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacy-policy" name="privacyPolicy" class="checkbox-input" required>
+                        <label for="privacy-policy" class="checkbox-label">
+                            I have read and accept the <strong>Privacy Policy</strong> and <strong>Terms of Service</strong>. I understand that my personal data will be processed in accordance with applicable data protection laws and consent to the collection, use, and storage of my information for recruitment purposes.
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="marketing-consent" name="marketingConsent" class="checkbox-input">
+                        <label for="marketing-consent" class="checkbox-label">
+                            I consent to receiving marketing communications and updates about career opportunities at Atelier Luxe. I understand that I can withdraw this consent at any time.
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const position = params.get('position');
+            if (position) {
+                document.querySelector('[name="position"]').value = decodeURIComponent(position);
+            }
+            updateProgress();
+        });
+
+        let currentProgress = 0;
+        
+        function toggleSection(sectionIndex) {
+            const content = document.getElementById(`content-${sectionIndex}`);
+            const isActive = content.classList.contains('active');
+            
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                content.classList.add('active');
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalSections = 5;
+            let completedSections = 0;
+            
+            const sections = [
+                () => {
+                    const required = ['fullName', 'email', 'phone', 'position', 'experience', 'motivation'];
+                    return required.every(field => {
+                        const input = document.querySelector(`[name="${field}"]`);
+                        return input && input.value.trim() !== '';
+                    });
+                },
+                () => {
+                    const experience = document.querySelector('[name="workExperience"]').value;
+                    const skills = document.querySelector('[name="skills"]').value;
+                    return experience.trim() !== '' || skills.trim() !== '';
+                },
+                () => document.getElementById('cv-file').files.length > 0,
+                () => {
+                    const coverLetter = document.getElementById('cover-letter').files.length > 0;
+                    const portfolio = document.getElementById('portfolio').files.length > 0;
+                    return coverLetter || portfolio;
+                },
+                () => document.getElementById('privacy-policy').checked
+            ];
+            
+            sections.forEach((checkComplete, index) => {
+                const sectionNumber = document.getElementById(`section-${index}`);
+                if (checkComplete()) {
+                    sectionNumber.classList.add('completed');
+                    sectionNumber.innerHTML = '✓';
+                    if (index !== 1 && index !== 3) completedSections++; // Only count required sections for progress
+                } else {
+                    sectionNumber.classList.remove('completed');
+                    sectionNumber.innerHTML = index + 1;
+                }
+            });
+            
+            const progress = (completedSections / 3) * 100; // 3 required sections
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const requiredComplete = sections[0]() && sections[2]() && sections[4]();
+            submitBtn.disabled = !requiredComplete;
+        }
+
+        function setupFileUpload(inputId, displayId) {
+            const input = document.getElementById(inputId);
+            const display = document.getElementById(displayId);
+            const uploadArea = input.closest('.file-upload-area');
+            
+            input.addEventListener('change', function() {
+                display.innerHTML = '';
+                if (this.files.length > 0) {
+                    uploadArea.classList.add('has-files');
+                    Array.from(this.files).forEach(file => {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'selected-file';
+                        fileDiv.innerHTML = `
+                            <span class="file-icon">📄</span>
+                            <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                        `;
+                        display.appendChild(fileDiv);
+                    });
+                } else {
+                    uploadArea.classList.remove('has-files');
+                }
+                updateProgress();
+            });
+        }
+
+        setupFileUpload('cv-file', 'cv-selected');
+        setupFileUpload('cover-letter', 'cover-selected');
+        setupFileUpload('portfolio', 'portfolio-selected');
+
+        const form = document.getElementById('applicationForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = 'Submitting...';
+            submitBtn.disabled = true;
+
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwcH-ywkFo4TRYB6FuHvUkxqNcU_fLytbCdeqLri2G5BiqcArz8u2NmBUSy3e7SB0Vjgg/exec';
+            const formData = new FormData(form);
+
+            fetch(scriptURL, { method: 'POST', body: formData})
+                .then(response => {
+                    alert('Application submitted successfully! We will contact you within 5-7 business days.');
+                    submitBtn.innerHTML = 'Submit Application';
+                    submitBtn.disabled = false;
+                    
+                    form.reset();
+                    document.querySelectorAll('.file-upload-area').forEach(area => {
+                        area.classList.remove('has-files');
+                    });
+                    document.querySelectorAll('[id$="-selected"]').forEach(display => {
+                        display.innerHTML = '';
+                    });
+                    updateProgress();
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('An error occurred. Please try again.');
+                    submitBtn.innerHTML = 'Submit Application';
+                    submitBtn.disabled = false;
+                });
+        });
+
+        document.addEventListener('input', updateProgress);
+        document.addEventListener('change', updateProgress);
+
+        updateProgress();
+    </script>
+</body>
+</html>

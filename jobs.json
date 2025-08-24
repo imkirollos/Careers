@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Talent Acquisition Coordinator",
+    "employmentType": "Full Time",
+    "country": "United States",
+    "city": "Miami",
+    "department": "Human Resources",
+    "experienceRequired": "Minimum 2 Years",
+    "publicationDate": "22-AUG-2025",
+    "about": "At Paragon Milano, we value the uniqueness of each employee, empowering our teams to flourish and thrive. Founded with a vision for excellence and innovation, Paragon Milano is today present across multiple markets, counting dedicated employees and representing diverse nationalities, an iconic presence across luxury fashion categories. The company offers dynamic career paths spanning a multitude of specialties. Teams share the ambition to evolve new functions, propelled by an innovative spirit, boundless creativity and unparalleled expertise. <br><br> Paragon Milano is seeking highly motivated, curious, and talent-focused Seasonal, Full Time Talent Acquisition Coordinator at our Southeast Regional office located in Miami, FL. The Talent Acquisition Coordinator will support the Talent Acquisition Team to ensure acquisition of top talent while maintaining an elevated candidate experience.",
+    "responsibilities": [
+      "Coordinate recruitment events to attract potential candidates.",
+      "Source, screen and interview potential candidates.",
+      "Partner with HR and hiring managers to meet hiring needs.",
+      "Utilize online platforms (LinkedIn, ATS, etc.) to source and engage top talent.",
+      "Maintain the applicant tracking system.",
+      "Partner with HR and hiring managers to understand hiring needs and provide support."
+    ],
+    "profile": [
+      "2+ years of recruitment experience",
+      "Bachelor's degree required",
+      "Excellent communication and interpersonal abilities",
+      "Strong organizational and time-management skills",
+      "Ability to work independently and manage multiple projects",
+      "Experience conducting in-person and telephone interviews"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Senior Fashion Designer",
+    "employmentType": "Full Time",
+    "country": "United States",
+    "city": "New York",
+    "department": "Design",
+    "experienceRequired": "Minimum 5 Years",
+    "publicationDate": "15-AUG-2025",
+    "about": "We are looking for a creative and experienced Senior Fashion Designer to join our team in New York. The ideal candidate will have a strong portfolio in luxury fashion and a passion for innovative design.",
+    "responsibilities": [
+      "Lead the design process from concept to final product.",
+      "Collaborate with the product development team.",
+      "Stay up-to-date with fashion trends."
+    ],
+    "profile": [
+      "5+ years of experience in fashion design.",
+      "Proficient in Adobe Creative Suite.",
+      "Strong understanding of garment construction."
+    ]
+  }
+]
