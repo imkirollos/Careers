@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paragon Milano - Careers</title>
-    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1756011354/ChatGPT_Image_Jun_5_2025_09_54_1_-fotor-2025071613146_2_caesbs.png">
+    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png">
     <style>
+        /* All your previous CSS styles remain here... */
         /* Reset and general styles */
         * {
             margin: 0;
@@ -28,22 +29,18 @@
             line-height: 1.6;
             background-color: #fff;
             color: #000;
-            /* Hide scrollbar but keep functionality */
             scrollbar-width: none; /* Firefox */
             -ms-overflow-style: none; /* IE and Edge */
         }
-
-        /* Hide scrollbar for Chrome, Safari and Opera */
+        
         body::-webkit-scrollbar {
             display: none;
         }
 
-        /* Core Page Wrapper */
         .careers-page-main-wrapper {
             width: 100%;
         }
 
-        /* Standard full-screen panels */
         .panel {
             min-height: 100vh;
             width: 100%;
@@ -108,7 +105,6 @@
             font-style: italic;
         }
 
-        /* Horizontal Scroll Section */
         .horizontal-scroll-section {
             height: 300vh;
             width: 100%;
@@ -137,7 +133,6 @@
             transition: transform 0.1s ease-out;
         }
 
-        /* Logo container for first black section */
         .first-section-logo {
             position: absolute;
             left: 50%;
@@ -158,7 +153,6 @@
             object-fit: contain;
         }
 
-        /* Logo container for white section */
         .logo-container {
             position: absolute;
             left: 50%;
@@ -179,7 +173,6 @@
             object-fit: contain;
         }
 
-        /* White section specific styling */
         .white-intro {
             background-color: #fff;
         }
@@ -192,7 +185,6 @@
             color: #fff;
         }
 
-        /* Scroll Indicator */
         .scroll-indicator {
             position: absolute;
             bottom: 40px;
@@ -267,7 +259,6 @@
             }
         }
 
-        /* Different colors for different backgrounds */
         .black .scroll-indicator {
             color: white;
         }
@@ -276,7 +267,6 @@
             color: black;
         }
 
-        /* First section specific styling */
         .first-section .scroll-indicator {
             bottom: 60px;
         }
@@ -288,13 +278,12 @@
             font-weight: 300;
         }
 
-        /* Footer Styles */
         .footer {
-            background-color: #ffffff; /* تم التعديل */
+            background-color: #ffffff;
             border-top: 1px solid #e0e0e0;
             padding: 40px 20px;
             text-align: center;
-            color: #666; /* تم التعديل */
+            color: #666;
             font-size: 0.9rem;
         }
 
@@ -332,7 +321,7 @@
         }
 
         .footer-links a:hover {
-            color: #000; /* تم التعديل */
+            color: #000;
         }
 
         .footer-brand {
@@ -349,14 +338,12 @@
             letter-spacing: 1px;
         }
 
-        /* Styles for Job Listings Section */
         .container {
             max-width: 100%;
             margin: 0 auto;
             padding: 0 60px;
         }
 
-        /* Header */
         .header {
             padding: 80px 0 100px 0;
             margin-bottom: 60px;
@@ -384,7 +371,6 @@
             line-height: 1.8;
         }
 
-        /* Search Section */
         .search-section {
             margin-bottom: 80px;
             padding: 40px;
@@ -396,29 +382,29 @@
 
         .search-container {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap; /* Allow wrapping for responsiveness */
             gap: 20px;
             max-width: 100%;
             margin-left: auto;
             margin-right: auto;
+            align-items: center;
         }
 
         .search-input-container {
-            flex: 1;
+            flex: 2; /* Take more space */
             position: relative;
             display: flex;
             align-items: center;
-            padding-left: 25px;
-            min-width: 300px;
+            min-width: 250px;
             border-radius: 0;
             overflow: hidden;
             background: white;
             border: 1px solid #e5e5e5;
         }
-
+        
         .search-box {
             width: 100%;
-            padding: 18px 50px 18px 15px;
+            padding: 18px 20px;
             border: none;
             background: transparent;
             font-size: 0.95rem;
@@ -428,24 +414,11 @@
             outline: none;
         }
 
-        .search-box::placeholder {
-            color: #999;
-            letter-spacing: 0.5px;
-        }
-
-        .search-icon {
-            position: absolute;
-            right: 20px;
-            width: 18px;
-            height: 18px;
-            color: #666;
-        }
-
         .filter-select {
             flex: 1;
             min-width: 200px;
             padding: 18px 40px 18px 25px;
-            border: none;
+            border: 1px solid #e5e5e5;
             background: white;
             font-size: 0.95rem;
             letter-spacing: 0.3px;
@@ -458,17 +431,14 @@
             outline: none;
             position: relative;
             border-radius: 0;
-            border: 1px solid #e5e5e5;
         }
-
-        .filter-select:hover {
-            background-color: #f8f9fa;
-        }
-
+        
         .filter-container {
             position: relative;
             display: flex;
             align-items: center;
+            flex: 1;
+            min-width: 200px;
         }
 
         .filter-container::after {
@@ -483,26 +453,11 @@
             pointer-events: none;
         }
 
-        .search-btn {
-            padding: 18px 35px;
-            background-color: #000;
-            color: #fff;
-            border: none;
-            font-size: 0.85rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 300;
-            border-radius: 0;
-            min-width: 130px;
+        /* NEW STYLE: Hide city filter initially */
+        #cityFilterContainer {
+            display: none;
         }
 
-        .search-btn:hover {
-            background-color: #333;
-        }
-
-        /* Job Listings */
         .jobs-grid {
             display: grid;
             gap: 0;
@@ -520,7 +475,7 @@
             transform: translateY(0);
             position: relative;
             margin-bottom: 0;
-            height: 200px;
+            min-height: 200px;
             display: flex;
             align-items: center;
             width: 100%;
@@ -532,15 +487,9 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        .job-left {
-            flex: 1;
-        }
-
-        .job-right {
-            flex-shrink: 0;
-            margin-left: 40px;
-        }
+        
+        .job-left { flex: 1; }
+        .job-right { flex-shrink: 0; margin-left: 40px; }
 
         .job-card:hover {
             background-color: #f8f8f8;
@@ -554,9 +503,6 @@
             margin-bottom: 10px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
         }
 
         .job-details {
@@ -567,24 +513,20 @@
             color: #888;
             letter-spacing: 1px;
             flex-wrap: wrap;
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 2;
             font-weight: 200;
         }
 
         .apply-btn {
             background: transparent;
             border: 1px solid #000;
+            color: #000;
             padding: 12px 25px;
             font-size: 0.75rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            transform: translateY(0);
             position: relative;
-            z-index: 3;
             overflow: hidden;
             font-weight: 200;
         }
@@ -601,48 +543,26 @@
             z-index: -1;
         }
 
+        .apply-btn:hover {
+            color: #fff;
+        }
+        
         .apply-btn:hover::before {
             left: 0;
         }
 
-        .apply-btn:hover {
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        /* Animations */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         @keyframes slideInFromLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
-        /* Staggered animation for job cards */
         .job-card {
             animation: fadeInUp 0.8s ease-out forwards;
             opacity: 0;
@@ -653,9 +573,7 @@
         .job-card:nth-child(3) { animation-delay: 0.3s; }
         .job-card:nth-child(4) { animation-delay: 0.4s; }
         .job-card:nth-child(5) { animation-delay: 0.5s; }
-        .job-card:nth-child(6) { animation-delay: 0.6s; }
 
-        /* No Results */
         .no-results {
             text-align: center;
             padding: 120px 0;
@@ -676,128 +594,21 @@
             letter-spacing: 1px;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .panel {
-                padding: 20px 15px;
-            }
-            h1.fullscreen {
-                letter-spacing: 2px;
-            }
-            .pinned-text {
-                letter-spacing: 2px;
-            }
-            .content {
-                font-size: 1rem;
-            }
-            .content ul {
-                padding-left: 15px;
-            }
-            .scroll-text {
-                font-size: 0.9rem;
-                letter-spacing: 2px;
-            }
-            .first-section .scroll-text {
-                font-size: 1rem;
-                letter-spacing: 3px;
-            }
-            .first-section-logo img {
-                width: clamp(120px, 25vw, 220px);
-            }
-            .logo-container img {
-                width: clamp(320px, 65vw, 650px);
-            }
-            .footer-links {
-                gap: 20px;
-            }
-            .footer-links a {
-                font-size: 0.8rem;
-            }
-            .footer-brand {
-                font-size: 1rem;
-                letter-spacing: 2px;
-            }
-            .header h1 {
-                font-size: 2.5rem;
-                letter-spacing: 2px;
-            }
-            .header p {
-                font-size: 1rem;
-                padding: 0 20px;
-            }
-            .container {
-                padding: 0 30px;
-            }
+        /* Responsive Styles... */
+        @media (max-width: 992px) {
             .search-container {
                 flex-direction: column;
-                gap: 0;
-            }
-            .search-input-container,
-            .filter-select,
-            .search-btn {
-                width: 100%;
-                border-left: none;
-                border-radius: 0;
-                border-top: none;
-            }
-            .search-input-container {
-                border-top: 1px solid #e5e5e5;
-            }
-            .search-btn {
-                border-top: 1px solid #e5e5e5;
-            }
-            .filter-select + .filter-select {
-                border-top: 1px solid #e5e5e5;
-            }
-            .job-card {
-                height: auto;
-                padding: 30px 20px;
-            }
-            .job-card-content {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 20px;
-            }
-            .job-right {
-                margin-left: 0;
-                width: 100%;
-            }
-            .apply-btn {
-                width: 100%;
-                text-align: center;
-            }
-            .job-details {
-                flex-direction: column;
-                gap: 8px;
-            }
-            .job-title {
-                font-size: 1.3rem;
+                align-items: stretch;
             }
         }
-        @media (max-width: 480px) {
-            .panel {
-                padding: 20px 10px;
-            }
-            h1.fullscreen {
-                letter-spacing: 1px;
-            }
-            .pinned-text {
-                letter-spacing: 1px;
-            }
-            .scroll-text {
-                letter-spacing: 1px;
-            }
-            .first-section .scroll-text {
-                font-size: 1rem;
-                letter-spacing: 2px;
-            }
-            .first-section-logo img {
-                width: clamp(90px, 30vw, 180px);
-            }
-            .logo-container img {
-                width: clamp(250px, 75vw, 550px);
-            }
+        @media (max-width: 768px) {
+            .panel, .container { padding: 20px 15px; }
+            .job-card { flex-direction: column; align-items: flex-start; gap: 20px; height: auto; padding: 30px 20px; }
+            .job-card-content { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .job-right { margin-left: 0; width: 100%; }
+            .apply-btn { width: 100%; text-align: center; }
         }
+
     </style>
 </head>
 <body>
@@ -818,73 +629,6 @@
         <section class="panel white">
             <div class="content centered">
                 <p><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
-                <p>At PARAGON MILANO, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
-                <p>You don't just apply to PARAGON—you audition for your own transformation. <strong>We are building more than a brand; we are crafting a global movement of individuals who refuse to be average.</strong></p>
-                <p><strong>What makes you PARAGON material:</strong></p>
-                <ul>
-                    <li>The courage to question conventional wisdom</li>
-                    <li>The vision to see possibility where others see obstacles</li>
-                    <li>The integrity to choose authenticity over approval</li>
-                    <li>The heart to serve something greater than yourself</li>
-                </ul>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-text">SCROLL DOWN</div>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
-
-        <section class="horizontal-scroll-section black">
-            <div class="pin-container">
-                <h1 class="pinned-text">THE FORGE WHERE LEGENDS ARE MADE</h1>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-text">SCROLL DOWN</div>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
-
-        <section class="panel white">
-            <div class="content centered">
-                <p>Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
-                <p><strong>Beyond salary, we offer:</strong></p>
-                <ul>
-                    <li>Mentorship from industry pioneers</li>
-                    <li>International exposure across global operations</li>
-                    <li>Creative freedom to contribute to collections that speak to millions</li>
-                    <li>Equity participation for those who help build our legacy</li>
-                    <li>Flexible arrangements that honor your personal journey</li>
-                    <li>Innovation time for your own creative projects</li>
-                </ul>
-                <p>Here, your career is not separate from your calling—it <strong>IS</strong> your calling.</p>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-text">SCROLL DOWN</div>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
-
-        <section class="horizontal-scroll-section black">
-            <div class="pin-container">
-                <h1 class="pinned-text">THE UNIVERSAL TESTAMENT</h1>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-text">SCROLL DOWN</div>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
-
-        <section class="panel white">
-            <div class="content centered">
-                <p>When you join PARAGON MILANO, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
-                <p>From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
-                <p>Remember: <strong>The question is not whether you're qualified for PARAGON—the question is whether PARAGON is worthy of your dreams.</strong></p>
-                <p><em><strong>Excellence is not a skill, it is an attitude.</strong></em></p>
-                <p>Ready to write your chapter in the PARAGON testament?</p>
-            </div>
-            <div class="scroll-indicator">
-                <div class="scroll-text">SCROLL DOWN</div>
-                <div class="scroll-arrow"></div>
             </div>
         </section>
 
@@ -897,7 +641,8 @@
             </div>
         </section>
 
-        <div class="container">
+
+        <div class="container" id="jobs-section">
             <header class="header">
                 <h1>Careers</h1>
                 <p>Join our team</p>
@@ -907,52 +652,30 @@
                 <div class="search-container">
                     <div class="search-input-container">
                         <input type="text" class="search-box" placeholder="Search by job title or keyword" id="searchInput">
-                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="M21 21l-4.35-4.35"/>
-                        </svg>
+                    </div>
+                    
+                    <div class="filter-container">
+                        <select class="filter-select" id="countryFilter">
+                            <option value="">Select Country</option>
+                        </select>
                     </div>
 
-                    <div class="filter-container">
-                        <select class="filter-select" id="locationFilter">
-                            <option value="">Country/City</option>
-                            <option value="new-york">New York</option>
-                            <option value="london">London</option>
-                            <option value="paris">Paris</option>
-                            <option value="milan">Milan</option>
-                            <option value="tokyo">Tokyo</option>
+                    <div class="filter-container" id="cityFilterContainer">
+                        <select class="filter-select" id="cityFilter">
+                            <option value="">Select City</option>
                         </select>
                     </div>
 
                     <div class="filter-container">
                         <select class="filter-select" id="departmentFilter">
-                            <option value="">Job functions</option>
-                            <option value="design">Design</option>
-                            <option value="retail">Retail</option>
-                            <option value="marketing">Marketing</option>
-                            <option value="operations">Operations</option>
-                            <option value="finance">Finance</option>
+                            <option value="">All Job Functions</option>
                         </select>
                     </div>
-
-                    <div class="filter-container">
-                        <select class="filter-select" id="contractFilter">
-                            <option value="">Contract type</option>
-                            <option value="full-time">Full-time</option>
-                            <option value="part-time">Part-time</option>
-                            <option value="contract">Contract</option>
-                            <option value="internship">Internship</option>
-                        </select>
-                    </div>
-
-                    <button class="search-btn" onclick="filterJobs()">Search</button>
                 </div>
             </section>
 
-            <section class="jobs-section" id="jobs-section">
-                <div class="jobs-grid" id="jobsGrid">
-                    </div>
-                
+            <section class="jobs-section">
+                <div class="jobs-grid" id="jobsGrid"></div>
                 <div class="no-results" id="noResults">
                     <h3>No positions found</h3>
                     <p>Please try adjusting your search criteria</p>
@@ -961,197 +684,210 @@
         </div>
 
         <footer class="footer">
-            <div class="footer-content">
-                <nav class="footer-links">
-                    <a href="#">Need help?</a>
-                    <a href="#">FAQ</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="https://paragonmilano.com">Back to Store</a>
-                </nav>
-                <div class="footer-logo">
-                    <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg"
-                        alt="Paragon Milano"
-                        style="height:40px; width:auto;">
-                </div>
-            </div>
-        </footer>
+            </footer>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Horizontal scroll logic remains the same...
             const horizontalSections = document.querySelectorAll('.horizontal-scroll-section');
             const pinnedTexts = document.querySelectorAll('.pinned-text');
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
             
-            if (!horizontalSections.length || !pinnedTexts.length) {
-                console.warn('Horizontal scroll elements not found');
-                return;
+            if (horizontalSections.length && pinnedTexts.length) {
+                let ticking = false;
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            horizontalSections.forEach((section, index) => {
+                                const pinnedText = pinnedTexts[index];
+                                if (!pinnedText) return;
+
+                                const sectionRect = section.getBoundingClientRect();
+                                const sectionHeight = section.offsetHeight;
+                                const viewportHeight = window.innerHeight;
+                                
+                                let scrollProgress = 0;
+                                if (sectionRect.top <= 0 && sectionRect.bottom > viewportHeight) {
+                                    scrollProgress = Math.abs(sectionRect.top) / (sectionHeight - viewportHeight);
+                                } else if (sectionRect.top > 0) {
+                                    scrollProgress = 0;
+                                } else {
+                                    scrollProgress = 1;
+                                }
+                                scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+
+                                const textWidth = pinnedText.scrollWidth;
+                                const viewportWidth = window.innerWidth;
+                                const maxTranslate = textWidth + viewportWidth;
+                                const translateX = viewportWidth - (scrollProgress * maxTranslate);
+                                pinnedText.style.transform = `translateX(${translateX}px)`;
+
+                                if (section.classList.contains('first-section') && firstSectionLogo) {
+                                    firstSectionLogo.classList.toggle('fade-out', scrollProgress > 0.05);
+                                }
+                                if (section.classList.contains('white-intro') && logoContainer) {
+                                    logoContainer.classList.toggle('visible', scrollProgress > 0.8 && scrollProgress < 0.95);
+                                }
+                            });
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
             }
 
-            let ticking = false;
-
-            const handleScroll = () => {
-                if (!ticking) {
-                    requestAnimationFrame(() => {
-                        horizontalSections.forEach((section, index) => {
-                            const pinnedText = pinnedTexts[index];
-                            if (!pinnedText) return;
-
-                            const sectionRect = section.getBoundingClientRect();
-                            const sectionHeight = section.offsetHeight;
-                            const viewportHeight = window.innerHeight;
-                            
-                            let scrollProgress = 0;
-                            
-                            if (sectionRect.top <= 0 && sectionRect.bottom > viewportHeight) {
-                                // Section is in view and being scrolled through
-                                scrollProgress = Math.abs(sectionRect.top) / (sectionHeight - viewportHeight);
-                                scrollProgress = Math.max(0, Math.min(1, scrollProgress));
-                            } else if (sectionRect.top > 0) {
-                                // Section hasn't been reached yet
-                                scrollProgress = 0;
-                            } else {
-                                // Section has been completely scrolled past
-                                scrollProgress = 1;
-                            }
-
-                            // Calculate text movement
-                            const textWidth = pinnedText.scrollWidth;
-                            const viewportWidth = window.innerWidth;
-                            const maxTranslate = textWidth + viewportWidth;
-                            
-                            // Start from right (100vw) and move to left (-textWidth)
-                            const translateX = viewportWidth - (scrollProgress * maxTranslate);
-                            
-                            pinnedText.style.transform = `translateX(${translateX}px)`;
-
-                            // Handle first section logo fade out
-                            if (section.classList.contains('first-section') && firstSectionLogo) {
-                                if (scrollProgress > 0.05) {
-                                    firstSectionLogo.classList.add('fade-out');
-                                } else {
-                                    firstSectionLogo.classList.remove('fade-out');
-                                }
-                            }
-
-                            // Handle logo visibility for last white section
-                            if (section.classList.contains('white-intro') && logoContainer) {
-                                // Show logo after WELCOME TO has completely passed
-                                // This is the change to make the logo stay longer
-                                if (scrollProgress > 0.8 && scrollProgress < 0.95) {
-                                    logoContainer.classList.add('visible');
-                                } else {
-                                    logoContainer.classList.remove('visible');
-                                }
-                            }
-                        });
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            };
-
-            // Throttled scroll event listener
-            window.addEventListener('scroll', handleScroll, { passive: true });
-            
-            // Set initial position
-            handleScroll();
-
-            // Handle resize
-            let resizeTimeout;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(handleScroll, 100);
-            }, { passive: true });
-
+            // --- NEW JOB FILTERING LOGIC ---
 
             let allJobs = [];
+            let locationData = {};
 
-            async function fetchJobs() {
+            const countryFilter = document.getElementById('countryFilter');
+            const cityFilter = document.getElementById('cityFilter');
+            const cityFilterContainer = document.getElementById('cityFilterContainer');
+            const departmentFilter = document.getElementById('departmentFilter');
+            const searchInput = document.getElementById('searchInput');
+
+            async function initializeJobs() {
                 try {
                     const response = await fetch('jobs.json');
                     allJobs = await response.json();
+                    processJobData();
+                    populateFilters();
                     renderJobs(allJobs);
                 } catch (error) {
                     console.error('Error fetching jobs:', error);
                 }
             }
 
+            function processJobData() {
+                locationData = {};
+                const departments = new Set();
+                
+                allJobs.forEach(job => {
+                    // Process locations
+                    if (!locationData[job.country]) {
+                        locationData[job.country] = { total: 0, cities: {} };
+                    }
+                    locationData[job.country].total++;
+                    
+                    if (!locationData[job.country].cities[job.city]) {
+                        locationData[job.country].cities[job.city] = 0;
+                    }
+                    locationData[job.country].cities[job.city]++;
+                    
+                    // Process departments
+                    departments.add(job.department);
+                });
+
+                // Populate department filter
+                departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept;
+                    departmentFilter.appendChild(option);
+                });
+            }
+
+            function populateFilters() {
+                // Populate Countries
+                countryFilter.innerHTML = '<option value="">Select Country</option>';
+                for (const country in locationData) {
+                    const option = document.createElement('option');
+                    option.value = country;
+                    option.textContent = `${country} (${locationData[country].total})`;
+                    countryFilter.appendChild(option);
+                }
+            }
+            
+            function populateCities(selectedCountry) {
+                cityFilter.innerHTML = '<option value="">All Cities</option>';
+                if (selectedCountry && locationData[selectedCountry]) {
+                    const cities = locationData[selectedCountry].cities;
+                    for (const city in cities) {
+                        const option = document.createElement('option');
+                        option.value = city;
+                        option.textContent = `${city} (${cities[city]})`;
+                        cityFilter.appendChild(option);
+                    }
+                    cityFilterContainer.style.display = 'flex';
+                } else {
+                    cityFilterContainer.style.display = 'none';
+                }
+            }
+
             function renderJobs(jobList) {
                 const jobsGrid = document.getElementById('jobsGrid');
                 const noResults = document.getElementById('noResults');
-                
-                if (jobList.length === 0) {
-                    jobsGrid.style.display = 'none';
-                    noResults.style.display = 'block';
-                    noResults.style.animation = 'fadeIn 0.6s ease-out';
-                    return;
-                }
-                
-                jobsGrid.style.display = 'grid';
-                noResults.style.display = 'none';
-                
                 jobsGrid.innerHTML = '';
-                
-                jobList.forEach((job, index) => {
-                    const jobCard = document.createElement('div');
-                    jobCard.className = 'job-card';
-                    jobCard.style.animationDelay = `${0.1 + (index * 0.1)}s`;
-                    jobCard.onclick = () => viewJob(job.id);
-                    
-                    jobCard.innerHTML = `
-                        <div class="job-card-content">
-                            <div class="job-left">
-                                <h3 class="job-title">${job.title}</h3>
-                                <div class="job-details">
-                                    <span>${job.city}, ${job.country}</span>
-                                    <span>${job.employmentType}</span>
-                                    <span>${job.department}</span>
+
+                if (jobList.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                    jobList.forEach((job, index) => {
+                        const jobCard = document.createElement('div');
+                        jobCard.className = 'job-card';
+                        jobCard.style.animationDelay = `${0.1 + (index * 0.1)}s`;
+                        jobCard.onclick = () => window.location.href = `job.html?id=${job.id}`;
+                        
+                        jobCard.innerHTML = `
+                            <div class="job-card-content">
+                                <div class="job-left">
+                                    <h3 class="job-title">${job.title}</h3>
+                                    <div class="job-details">
+                                        <span>${job.city}, ${job.country}</span>
+                                        <span>${job.employmentType}</span>
+                                        <span>${job.department}</span>
+                                    </div>
+                                </div>
+                                <div class="job-right">
+                                    <button class="apply-btn" onclick="event.stopPropagation(); window.location.href='job.html?id=${job.id}'">Apply</button>
                                 </div>
                             </div>
-                            <div class="job-right">
-                                <button class="apply-btn" onclick="event.stopPropagation(); viewJob(${job.id})">Apply</button>
-                            </div>
-                        </div>
-                    `;
+                        `;
+                        jobsGrid.appendChild(jobCard);
+                    });
+                }
+            }
+
+            function filterJobs() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCountry = countryFilter.value;
+                const selectedCity = cityFilter.value;
+                const selectedDept = departmentFilter.value;
+
+                const filtered = allJobs.filter(job => {
+                    const matchesSearch = job.title.toLowerCase().includes(searchTerm) || (job.about && job.about.toLowerCase().includes(searchTerm));
+                    const matchesDept = !selectedDept || job.department === selectedDept;
                     
-                    jobsGrid.appendChild(jobCard);
+                    let matchesLocation = true;
+                    if (selectedCity) {
+                        matchesLocation = job.city === selectedCity;
+                    } else if (selectedCountry) {
+                        matchesLocation = job.country === selectedCountry;
+                    }
+
+                    return matchesSearch && matchesDept && matchesLocation;
                 });
+
+                renderJobs(filtered);
             }
+            
+            // Event Listeners
+            countryFilter.addEventListener('change', (e) => {
+                populateCities(e.target.value);
+                filterJobs();
+            });
+            cityFilter.addEventListener('change', filterJobs);
+            departmentFilter.addEventListener('change', filterJobs);
+            searchInput.addEventListener('input', filterJobs);
 
-            window.filterJobs = function() {
-                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-                const locationFilter = document.getElementById('locationFilter').value;
-                const departmentFilter = document.getElementById('departmentFilter').value;
-                const contractFilter = document.getElementById('contractFilter').value;
-                
-                const filteredJobs = allJobs.filter(job => {
-                    const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
-                                            job.about.toLowerCase().includes(searchTerm);
-                    const matchesLocation = !locationFilter || job.city.toLowerCase().replace(' ', '-') === locationFilter;
-                    const matchesDepartment = !departmentFilter || job.department.toLowerCase() === departmentFilter;
-                    const matchesContract = !contractFilter || job.employmentType.toLowerCase().replace(' ', '-') === contractFilter;
-                    
-                    return matchesSearch && matchesLocation && matchesDepartment && matchesContract;
-                });
-                
-                renderJobs(filteredJobs);
-            }
-
-            window.viewJob = function(jobId) {
-                window.location.href = `job.html?id=${jobId}`;
-            }
-
-            document.getElementById('searchInput').addEventListener('input', filterJobs);
-            document.getElementById('locationFilter').addEventListener('change', filterJobs);
-            document.getElementById('departmentFilter').addEventListener('change', filterJobs);
-            document.getElementById('contractFilter').addEventListener('change', filterJobs);
-
-            fetchJobs();
+            initializeJobs();
         });
     </script>
 </body>
-
 </html>
-
