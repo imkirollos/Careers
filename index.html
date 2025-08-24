@@ -395,7 +395,7 @@
             border-radius: 0;
             overflow: hidden;
             background: white;
-            border: 1px solid #e5e5e5;
+            border: 1px solid #000;
         }
 
         .search-box {
@@ -410,7 +410,7 @@
             flex: 1;
             min-width: 200px;
             padding: 18px 40px 18px 25px;
-            border: 1px solid #000;
+            border: 1px solid #000; /* New border color */
             background: white;
             font-size: 0.95rem;
             cursor: pointer;
@@ -423,9 +423,8 @@
             transition: all 0.2s ease;
         }
         
-        .filter-select option:hover {
-            background-color: #000;
-            color: #fff;
+        .filter-select:hover {
+            border-color: #555;
         }
 
         .filter-container {
@@ -442,9 +441,9 @@
             right: 18px;
             width: 0;
             height: 0;
-            border-left: 4px solid transparent;
-            border-right: 4px solid transparent;
-            border-top: 5px solid #000;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid #000; /* New arrow color */
             pointer-events: none;
             transition: transform 0.3s ease;
         }
@@ -969,13 +968,13 @@
                 renderJobs(filtered);
             }
             
-            // Add event listeners to handle the arrow rotation
             document.querySelectorAll('.filter-select').forEach(select => {
-                select.addEventListener('mousedown', () => {
-                    select.parentElement.classList.toggle('open');
+                const filterContainer = select.parentElement;
+                select.addEventListener('focus', () => {
+                    filterContainer.classList.add('open');
                 });
                 select.addEventListener('blur', () => {
-                    select.parentElement.classList.remove('open');
+                    filterContainer.classList.remove('open');
                 });
             });
 
