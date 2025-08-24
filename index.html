@@ -347,6 +347,7 @@
             padding: 80px 0 100px 0;
             margin-bottom: 60px;
             animation: fadeIn 1.2s ease-out;
+            text-align: center;
         }
 
         .header h1 {
@@ -368,6 +369,13 @@
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.8;
+        }
+        
+        /* New Header Logo Style */
+        .header-logo {
+            width: 320px;
+            height: auto;
+            margin-bottom: 30px;
         }
 
         .search-section {
@@ -549,6 +557,12 @@
             left: 0;
         }
 
+        .job-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -627,7 +641,6 @@
                 text-align: center;
             }
         }
-
     </style>
 </head>
 <body>
@@ -730,8 +743,8 @@
 
         <div class="container" id="jobs-section">
             <header class="header">
-                <h1>Careers</h1>
-                <p>Join our team</p>
+                <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Paragon Milano Logo" class="header-logo">
+                <p>Be Part of the Legacy</p>
             </header>
 
             <section class="search-section">
@@ -749,6 +762,12 @@
                     <div class="filter-container" id="cityFilterContainer">
                         <select class="filter-select" id="cityFilter">
                             <option value="">Select City</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-container">
+                        <select class="filter-select" id="contractFilter">
+                            <option value="">Contract Type</option>
                         </select>
                     </div>
 
@@ -845,6 +864,7 @@
             const cityFilter = document.getElementById('cityFilter');
             const cityFilterContainer = document.getElementById('cityFilterContainer');
             const departmentFilter = document.getElementById('departmentFilter');
+            const contractFilter = document.getElementById('contractFilter');
             const searchInput = document.getElementById('searchInput');
 
             async function initializeJobs() {
@@ -862,6 +882,7 @@
             function processJobData() {
                 locationData = {};
                 const departments = new Set();
+                const contractTypes = new Set();
                 
                 allJobs.forEach(job => {
                     if (!locationData[job.country]) {
@@ -875,6 +896,7 @@
                     locationData[job.country].cities[job.city]++;
                     
                     departments.add(job.department);
+                    contractTypes.add(job.employmentType);
                 });
 
                 departments.forEach(dept => {
@@ -882,6 +904,13 @@
                     option.value = dept;
                     option.textContent = dept;
                     departmentFilter.appendChild(option);
+                });
+                
+                contractTypes.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type;
+                    contractFilter.appendChild(option);
                 });
             }
 
@@ -931,9 +960,9 @@
                                 <div class="job-left">
                                     <h3 class="job-title">${job.title}</h3>
                                     <div class="job-details">
-                                        <span>${job.city}, ${job.country}</span>
-                                        <span>${job.employmentType}</span>
-                                        <span>${job.department}</span>
+                                        <span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"> ${job.city}, ${job.country}</span>
+                                        <span><img src="https://www.svgrepo.com/show/528570/clock.svg" width="16" height="16"> ${job.employmentType}</span>
+                                        <span><img src="https://www.svgrepo.com/show/528576/briefcase.svg" width="16" height="16"> ${job.department}</span>
                                     </div>
                                 </div>
                                 <div class="job-right">
@@ -951,10 +980,12 @@
                 const selectedCountry = countryFilter.value;
                 const selectedCity = cityFilter.value;
                 const selectedDept = departmentFilter.value;
+                const selectedContract = contractFilter.value;
 
                 const filtered = allJobs.filter(job => {
                     const matchesSearch = job.title.toLowerCase().includes(searchTerm) || (job.about && job.about.toLowerCase().includes(searchTerm));
                     const matchesDept = !selectedDept || job.department === selectedDept;
+                    const matchesContract = !selectedContract || job.employmentType === selectedContract;
                     
                     let matchesLocation = true;
                     if (selectedCity) {
@@ -963,7 +994,7 @@
                         matchesLocation = job.country === selectedCountry;
                     }
 
-                    return matchesSearch && matchesDept && matchesLocation;
+                    return matchesSearch && matchesDept && matchesContract && matchesLocation;
                 });
 
                 renderJobs(filtered);
@@ -975,6 +1006,7 @@
             });
             cityFilter.addEventListener('change', filterJobs);
             departmentFilter.addEventListener('change', filterJobs);
+            contractFilter.addEventListener('change', filterJobs);
             searchInput.addEventListener('input', filterJobs);
 
             initializeJobs();
