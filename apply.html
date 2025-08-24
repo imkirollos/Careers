@@ -292,6 +292,7 @@
             <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Company Logo" class="logo">
         </div>
 
+        <h2 class="job-title-header" id="jobTitleHeader" style="text-align:center; font-size:1.5rem; font-weight:600; margin-bottom:30px; letter-spacing:1px; text-transform:uppercase;"></h2>
         <div class="progress-bar">
             <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -440,13 +441,17 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            const position = params.get('position');
-            if (position) {
-                document.querySelector('[name="position"]').value = decodeURIComponent(position);
-            }
-            updateProgress();
-        });
+    const params = new URLSearchParams(window.location.search);
+    const position = params.get('position');
+    const jobTitleHeader = document.getElementById('jobTitleHeader'); // Get the new element
+
+    if (position) {
+        const decodedPosition = decodeURIComponent(position);
+        document.querySelector('[name="position"]').value = decodedPosition;
+        jobTitleHeader.textContent = decodedPosition; // Update the new header
+    }
+    updateProgress();
+});
 
         let currentProgress = 0;
         
@@ -582,4 +587,5 @@
 </body>
 
 </html>
+
 
