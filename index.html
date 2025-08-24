@@ -833,15 +833,15 @@
                     
                     departments.add(job.department);
                     
-                    if (!contractTypeData[job.contractType]) {
+                    if (job.contractType && !contractTypeData[job.contractType]) {
                         contractTypeData[job.contractType] = 0;
                     }
-                    contractTypeData[job.contractType]++;
+                    if(job.contractType) contractTypeData[job.contractType]++;
 
-                    if (!workScheduleData[job.workSchedule]) {
+                    if (job.workSchedule && !workScheduleData[job.workSchedule]) {
                         workScheduleData[job.workSchedule] = 0;
                     }
-                    workScheduleData[job.workSchedule]++;
+                    if(job.workSchedule) workScheduleData[job.workSchedule]++;
                 });
 
                 departments.forEach(dept => {
