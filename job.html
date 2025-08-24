@@ -97,30 +97,31 @@
         }
         
         .apply-btn {
-            width: 100%;
-            background: #000000;
-            color: white;
-            border: none;
-            padding: 16px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-        }
+    width: 100%;
+    background-color: #ffffff; /* خلفية بيضاء */
+    color: #000000; /* كلام أسود */
+    border: 1px solid #000000; /* إطار أسود ليكون الزر واضحاً */
+    padding: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    /* هذا السطر هو المسؤول عن التأثير الناعم */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
 
-        .apply-btn:hover {
-            background: #333333;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
+.apply-btn:hover {
+    background-color: #000000; /* خلفية سوداء عند المرور */
+    color: #ffffff; /* كلام أبيض عند المرور */
+    transform: translateY(-2px); /* تأثير حركة بسيط لأعلى */
+}
 
         .action-btn {
             width: 100%;
@@ -354,3 +355,4 @@
     </script>
 </body>
 </html>
+
