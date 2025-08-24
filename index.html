@@ -410,7 +410,7 @@
             flex: 1;
             min-width: 200px;
             padding: 18px 40px 18px 25px;
-            border: 1px solid #000; /* New border color */
+            border: 1px solid #000;
             background: white;
             font-size: 0.95rem;
             cursor: pointer;
@@ -443,7 +443,7 @@
             height: 0;
             border-left: 5px solid transparent;
             border-right: 5px solid transparent;
-            border-top: 6px solid #000; /* New arrow color */
+            border-top: 6px solid #000;
             pointer-events: none;
             transition: transform 0.3s ease;
         }
@@ -576,7 +576,6 @@
 </head>
 <body>
     <div class="careers-page-main-wrapper">
-        
         <section class="horizontal-scroll-section black first-section">
             <div class="pin-container">
                 <h1 class="pinned-text">WELCOME TO PARAGON MILANO JOBS</h1>
@@ -974,6 +973,10 @@
                     filterContainer.classList.add('open');
                 });
                 select.addEventListener('blur', () => {
+                    filterContainer.classList.remove('open');
+                });
+                // for touch devices
+                select.addEventListener('change', () => {
                     filterContainer.classList.remove('open');
                 });
             });
