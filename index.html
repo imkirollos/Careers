@@ -349,15 +349,11 @@
             animation: fadeIn 1.2s ease-out;
             text-align: center;
         }
-
-        .header h1 {
-            font-size: 4rem;
-            font-weight: 200;
-            letter-spacing: 3px;
-            text-align: center;
-            text-transform: uppercase;
-            animation: slideInFromLeft 1s ease-out 0.3s both;
-            margin-bottom: 40px;
+        
+        .header-logo {
+            width: 320px;
+            height: auto;
+            margin-bottom: 30px;
         }
 
         .header p {
@@ -369,12 +365,6 @@
             max-width: 600px;
             margin: 0 auto;
             line-height: 1.8;
-        }
-        
-        .header-logo {
-            width: 320px;
-            height: auto;
-            margin-bottom: 30px;
         }
 
         .search-section {
@@ -414,10 +404,6 @@
             border: none;
             background: transparent;
             font-size: 0.95rem;
-            letter-spacing: 0.3px;
-            font-weight: 300;
-            color: #333;
-            outline: none;
         }
 
         .filter-select {
@@ -427,16 +413,11 @@
             border: 1px solid #e5e5e5;
             background: white;
             font-size: 0.95rem;
-            letter-spacing: 0.3px;
-            font-weight: 300;
-            color: #666;
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
             cursor: pointer;
             outline: none;
             position: relative;
             border-radius: 0;
+            appearance: none;
         }
         
         .filter-container {
@@ -473,19 +454,15 @@
         .job-card {
             background-color: #fff;
             padding: 40px 60px;
-            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             cursor: pointer;
-            border: none;
             border-bottom: 1px solid #ccc;
-            transform: translateY(0);
-            position: relative;
-            margin-bottom: 0;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
             width: 100%;
         }
 
+        .job-card:hover {
+            background-color: #f8f8f8;
+        }
+        
         .job-card-content {
             width: 100%;
             display: flex;
@@ -495,31 +472,36 @@
         
         .job-left { flex: 1; }
         .job-right { flex-shrink: 0; margin-left: 40px; }
-
-        .job-card:hover {
-            background-color: #f8f8f8;
-            transform: translateY(0);
-            box-shadow: none;
+        
+        .published-date-card {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 15px;
         }
 
         .job-title {
             font-size: 1.6rem;
-            font-weight: 200;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
+            font-weight: 300;
+            margin-bottom: 15px;
             text-transform: uppercase;
         }
-        
-        /* Updated color to black */
+
         .job-details {
             display: flex;
             gap: 25px;
-            margin-bottom: 0;
             font-size: 0.9rem;
             color: #000;
-            letter-spacing: 1px;
             flex-wrap: wrap;
-            font-weight: 200;
+        }
+        
+        .job-details span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .job-details span img {
+            filter: invert(1);
         }
 
         .apply-btn {
@@ -528,15 +510,16 @@
             color: #000;
             padding: 12px 25px;
             font-size: 0.75rem;
-            letter-spacing: 1.5px;
             text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             position: relative;
             overflow: hidden;
-            font-weight: 200;
         }
 
+        .apply-btn:hover {
+            color: #fff;
+        }
+        
         .apply-btn::before {
             content: '';
             position: absolute;
@@ -548,70 +531,17 @@
             transition: left 0.4s ease;
             z-index: -1;
         }
-
-        .apply-btn:hover {
-            color: #fff;
-        }
         
         .apply-btn:hover::before {
             left: 0;
         }
-        
-        /* Updated to black and white icons */
-        .job-details span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #000;
-        }
-        
-        .job-details span img {
-            filter: invert(1);
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        @keyframes slideInFromLeft {
-            from { opacity: 0; transform: translateX(-50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .job-card {
-            animation: fadeInUp 0.8s ease-out forwards;
-            opacity: 0;
-        }
-
-        .job-card:nth-child(1) { animation-delay: 0.1s; }
-        .job-card:nth-child(2) { animation-delay: 0.2s; }
-        .job-card:nth-child(3) { animation-delay: 0.3s; }
-        .job-card:nth-child(4) { animation-delay: 0.4s; }
-        .job-card:nth-child(5) { animation-delay: 0.5s; }
 
         .no-results {
             text-align: center;
             padding: 120px 0;
             display: none;
         }
-
-        .no-results h3 {
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-            letter-spacing: 1.5px;
-            font-weight: 200;
-        }
-
-        .no-results p {
-            font-size: 1.1rem;
-            color: #666;
-            font-weight: 200;
-            letter-spacing: 1px;
-        }
-
+        
         /* Responsive Styles */
         @media (max-width: 992px) {
             .search-container {
@@ -625,13 +555,6 @@
             }
             .container {
                 padding: 0 15px;
-            }
-            .job-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 20px;
-                height: auto;
-                padding: 30px 20px;
             }
             .job-card-content {
                 flex-direction: column;
@@ -647,6 +570,7 @@
                 text-align: center;
             }
         }
+
     </style>
 </head>
 <body>
@@ -795,7 +719,6 @@
                 <div class="jobs-grid" id="jobsGrid"></div>
                 <div class="no-results" id="noResults">
                     <h3>No positions found</h3>
-                    <p>Please try adjusting your search criteria</p>
                 </div>
             </section>
         </div>
@@ -895,13 +818,9 @@
             }
 
             function processJobData() {
-                locationData = {};
-                contractTypeData = {};
-                workScheduleData = {};
                 const departments = new Set();
                 
                 allJobs.forEach(job => {
-                    // Process locations
                     if (!locationData[job.country]) {
                         locationData[job.country] = { total: 0, cities: {} };
                     }
@@ -912,7 +831,6 @@
                     }
                     locationData[job.country].cities[job.city]++;
                     
-                    // Process departments and contract types
                     departments.add(job.department);
                     
                     if (!contractTypeData[job.contractType]) {
@@ -926,7 +844,6 @@
                     workScheduleData[job.workSchedule]++;
                 });
 
-                // Populate all filters based on processed data
                 departments.forEach(dept => {
                     const option = document.createElement('option');
                     option.value = dept;
@@ -984,15 +901,15 @@
                     noResults.style.display = 'block';
                 } else {
                     noResults.style.display = 'none';
-                    jobList.forEach((job, index) => {
+                    jobList.forEach((job) => {
                         const jobCard = document.createElement('div');
                         jobCard.className = 'job-card';
-                        jobCard.style.animationDelay = `${0.1 + (index * 0.1)}s`;
                         jobCard.onclick = () => window.location.href = `job.html?id=${job.id}`;
                         
                         jobCard.innerHTML = `
                             <div class="job-card-content">
                                 <div class="job-left">
+                                    <div class="published-date-card">Published on ${job.publicationDate}</div>
                                     <h3 class="job-title">${job.title}</h3>
                                     <div class="job-details">
                                         <span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"> ${job.city}, ${job.country}</span>
