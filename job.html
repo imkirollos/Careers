@@ -34,6 +34,12 @@
             background: white;
         }
 
+        .published-date-card {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
         .sidebar {
             background: #f8f9fa;
             padding: 30px;
@@ -58,7 +64,7 @@
         .job-info-list {
             list-style: none;
             padding: 0;
-            margin: 0;
+            margin: 0 0 20px;
         }
 
         .job-info-list li {
@@ -79,8 +85,17 @@
             color: #555;
             text-transform: uppercase;
             letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
+        .job-info-value svg {
+            width: 16px;
+            height: 16px;
+            color: #000;
+        }
+        
         .apply-btn {
             width: 100%;
             background: #000000;
@@ -282,7 +297,7 @@
             
             <a href="#" class="apply-btn" id="apply-now-btn">APPLY NOW</a>
             
-            <button class="action-btn" onclick="window.location.href='/'">
+            <button class="action-btn" onclick="window.location.href='/#jobs-section'">
                 <span>←</span>
                 <span>Return to Search Results</span>
             </button>
