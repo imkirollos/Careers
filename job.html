@@ -34,12 +34,6 @@
             background: white;
         }
 
-        .published-date-card {
-            font-size: 0.8rem;
-            color: #888;
-            margin-bottom: 15px;
-        }
-
         .sidebar {
             background: #f8f9fa;
             padding: 30px;
@@ -64,11 +58,12 @@
         .job-info-list {
             list-style: none;
             padding: 0;
-            margin: 0 0 20px;
+            margin: 0;
         }
 
         .job-info-list li {
             margin-bottom: 20px;
+            text-align: left; /* Ensures the whole block is aligned left */
         }
 
         .job-info-title {
@@ -85,43 +80,37 @@
             color: #555;
             text-transform: uppercase;
             letter-spacing: 0.3px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .job-info-value svg {
-            width: 16px;
-            height: 16px;
-            color: #000;
         }
         
+        /* --- START NEW BUTTON STYLE --- */
         .apply-btn {
-    width: 100%;
-    background-color: #ffffff; /* خلفية بيضاء */
-    color: #000000; /* كلام أسود */
-    border: 1px solid #000000; /* إطار أسود ليكون الزر واضحاً */
-    padding: 16px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 6px;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    /* هذا السطر هو المسؤول عن التأثير الناعم */
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-}
+            width: 100%;
+            background-color: #ffffff; /* خلفية بيضاء */
+            color: #000000; /* كلام أسود */
+            border: 1px solid #000000; /* إطار أسود ليكون الزر واضحاً */
+            padding: 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            /* هذا السطر هو المسؤول عن التأثير الناعم */
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
 
-.apply-btn:hover {
-    background-color: #000000; /* خلفية سوداء عند المرور */
-    color: #ffffff; /* كلام أبيض عند المرور */
-    transform: translateY(-2px); /* تأثير حركة بسيط لأعلى */
-}
+        .apply-btn:hover {
+            background-color: #000000; /* خلفية سوداء عند المرور */
+            color: #ffffff; /* كلام أبيض عند المرور */
+            transform: translateY(-2px); /* تأثير حركة بسيط لأعلى */
+        }
+        /* --- END NEW BUTTON STYLE --- */
+
 
         .action-btn {
             width: 100%;
@@ -355,4 +344,5 @@
     </script>
 </body>
 </html>
+
 
