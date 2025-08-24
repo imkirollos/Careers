@@ -2,7 +2,8 @@
   {
     "id": 1,
     "title": "Talent Acquisition Coordinator",
-    "employmentType": "Full Time",
+    "contractType": "Permanent Job",
+    "workSchedule": "Full-time",
     "country": "United States",
     "city": "Miami",
     "department": "Human Resources",
@@ -21,7 +22,8 @@
   {
     "id": 2,
     "title": "Senior Fashion Designer",
-    "employmentType": "Full Time",
+    "contractType": "Permanent Job",
+    "workSchedule": "Full-time",
     "country": "United States",
     "city": "New York",
     "department": "Design",
@@ -40,7 +42,8 @@
   {
     "id": 3,
     "title": "Store Manager",
-    "employmentType": "Full Time",
+    "contractType": "Permanent Job",
+    "workSchedule": "Full-time",
     "country": "Egypt",
     "city": "Cairo",
     "department": "Retail",
@@ -59,7 +62,8 @@
   {
     "id": 4,
     "title": "Visual Merchandiser",
-    "employmentType": "Full Time",
+    "contractType": "Permanent Job",
+    "workSchedule": "Part-time Remote",
     "country": "Egypt",
     "city": "Alexandria",
     "department": "Retail",
@@ -78,7 +82,8 @@
   {
     "id": 5,
     "title": "Digital Marketing Specialist",
-    "employmentType": "Full Time",
+    "contractType": "Permanent Job",
+    "workSchedule": "Full-time",
     "country": "United Arab Emirates",
     "city": "Dubai",
     "department": "Marketing",
@@ -92,6 +97,46 @@
     "profile": [
       "Experience with Google Analytics and AdWords.",
       "Strong understanding of digital marketing trends."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Retail Intern",
+    "contractType": "Internship",
+    "workSchedule": "Hybrid",
+    "country": "Egypt",
+    "city": "Cairo",
+    "department": "Retail",
+    "experienceRequired": "None",
+    "publicationDate": "23-SEP-2025",
+    "about": "An exciting opportunity for a retail intern to learn and grow in our Cairo store.",
+    "responsibilities": [
+      "Assist with daily store operations.",
+      "Learn visual merchandising techniques."
+    ],
+    "profile": [
+      "Student or recent graduate.",
+      "Eager to learn and passionate about fashion."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "HR Assistant",
+    "contractType": "Temporary Job",
+    "workSchedule": "Flexible Hours",
+    "country": "United States",
+    "city": "New York",
+    "department": "Human Resources",
+    "experienceRequired": "1+ Year",
+    "publicationDate": "24-SEP-2025",
+    "about": "Temporary HR role to support our New York office during a busy period.",
+    "responsibilities": [
+      "Support the HR team with administrative tasks.",
+      "Assist in new employee onboarding."
+    ],
+    "profile": [
+      "Previous experience in an office environment.",
+      "Strong communication skills."
     ]
   }
 ]
