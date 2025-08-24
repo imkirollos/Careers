@@ -371,7 +371,6 @@
             line-height: 1.8;
         }
         
-        /* New Header Logo Style */
         .header-logo {
             width: 320px;
             height: auto;
@@ -510,13 +509,14 @@
             letter-spacing: 2px;
             text-transform: uppercase;
         }
-
+        
+        /* Updated color to black */
         .job-details {
             display: flex;
             gap: 25px;
             margin-bottom: 0;
             font-size: 0.9rem;
-            color: #888;
+            color: #000;
             letter-spacing: 1px;
             flex-wrap: wrap;
             font-weight: 200;
@@ -556,11 +556,17 @@
         .apply-btn:hover::before {
             left: 0;
         }
-
+        
+        /* Updated to black and white icons */
         .job-details span {
             display: flex;
             align-items: center;
             gap: 5px;
+            color: #000;
+        }
+        
+        .job-details span img {
+            filter: invert(1);
         }
 
         @keyframes fadeInUp {
@@ -770,6 +776,12 @@
                             <option value="">Contract Type</option>
                         </select>
                     </div>
+                    
+                    <div class="filter-container">
+                        <select class="filter-select" id="workScheduleFilter">
+                            <option value="">Work Schedule</option>
+                        </select>
+                    </div>
 
                     <div class="filter-container">
                         <select class="filter-select" id="departmentFilter">
@@ -859,12 +871,15 @@
 
             let allJobs = [];
             let locationData = {};
+            let contractTypeData = {};
+            let workScheduleData = {};
 
             const countryFilter = document.getElementById('countryFilter');
             const cityFilter = document.getElementById('cityFilter');
             const cityFilterContainer = document.getElementById('cityFilterContainer');
             const departmentFilter = document.getElementById('departmentFilter');
             const contractFilter = document.getElementById('contractFilter');
+            const workScheduleFilter = document.getElementById('workScheduleFilter');
             const searchInput = document.getElementById('searchInput');
 
             async function initializeJobs() {
@@ -881,10 +896,12 @@
 
             function processJobData() {
                 locationData = {};
+                contractTypeData = {};
+                workScheduleData = {};
                 const departments = new Set();
-                const contractTypes = new Set();
                 
                 allJobs.forEach(job => {
+                    // Process locations
                     if (!locationData[job.country]) {
                         locationData[job.country] = { total: 0, cities: {} };
                     }
@@ -895,10 +912,21 @@
                     }
                     locationData[job.country].cities[job.city]++;
                     
+                    // Process departments and contract types
                     departments.add(job.department);
-                    contractTypes.add(job.employmentType);
+                    
+                    if (!contractTypeData[job.contractType]) {
+                        contractTypeData[job.contractType] = 0;
+                    }
+                    contractTypeData[job.contractType]++;
+
+                    if (!workScheduleData[job.workSchedule]) {
+                        workScheduleData[job.workSchedule] = 0;
+                    }
+                    workScheduleData[job.workSchedule]++;
                 });
 
+                // Populate all filters based on processed data
                 departments.forEach(dept => {
                     const option = document.createElement('option');
                     option.value = dept;
@@ -906,12 +934,19 @@
                     departmentFilter.appendChild(option);
                 });
                 
-                contractTypes.forEach(type => {
+                for (const type in contractTypeData) {
                     const option = document.createElement('option');
                     option.value = type;
-                    option.textContent = type;
+                    option.textContent = `${type} (${contractTypeData[type]})`;
                     contractFilter.appendChild(option);
-                });
+                }
+                
+                for (const schedule in workScheduleData) {
+                    const option = document.createElement('option');
+                    option.value = schedule;
+                    option.textContent = `${schedule} (${workScheduleData[schedule]})`;
+                    workScheduleFilter.appendChild(option);
+                }
             }
 
             function populateFilters() {
@@ -961,7 +996,8 @@
                                     <h3 class="job-title">${job.title}</h3>
                                     <div class="job-details">
                                         <span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"> ${job.city}, ${job.country}</span>
-                                        <span><img src="https://www.svgrepo.com/show/528570/clock.svg" width="16" height="16"> ${job.employmentType}</span>
+                                        <span><img src="https://www.svgrepo.com/show/528574/file-text-2.svg" width="16" height="16"> ${job.contractType}</span>
+                                        <span><img src="https://www.svgrepo.com/show/528570/clock.svg" width="16" height="16"> ${job.workSchedule}</span>
                                         <span><img src="https://www.svgrepo.com/show/528576/briefcase.svg" width="16" height="16"> ${job.department}</span>
                                     </div>
                                 </div>
@@ -981,11 +1017,13 @@
                 const selectedCity = cityFilter.value;
                 const selectedDept = departmentFilter.value;
                 const selectedContract = contractFilter.value;
+                const selectedWorkSchedule = workScheduleFilter.value;
 
                 const filtered = allJobs.filter(job => {
                     const matchesSearch = job.title.toLowerCase().includes(searchTerm) || (job.about && job.about.toLowerCase().includes(searchTerm));
                     const matchesDept = !selectedDept || job.department === selectedDept;
-                    const matchesContract = !selectedContract || job.employmentType === selectedContract;
+                    const matchesContract = !selectedContract || job.contractType === selectedContract;
+                    const matchesWorkSchedule = !selectedWorkSchedule || job.workSchedule === selectedWorkSchedule;
                     
                     let matchesLocation = true;
                     if (selectedCity) {
@@ -994,7 +1032,7 @@
                         matchesLocation = job.country === selectedCountry;
                     }
 
-                    return matchesSearch && matchesDept && matchesContract && matchesLocation;
+                    return matchesSearch && matchesDept && matchesContract && matchesWorkSchedule && matchesLocation;
                 });
 
                 renderJobs(filtered);
@@ -1007,6 +1045,7 @@
             cityFilter.addEventListener('change', filterJobs);
             departmentFilter.addEventListener('change', filterJobs);
             contractFilter.addEventListener('change', filterJobs);
+            workScheduleFilter.addEventListener('change', filterJobs);
             searchInput.addEventListener('input', filterJobs);
 
             initializeJobs();
