@@ -12,7 +12,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         /* Performance optimizations */
         .horizontal-scroll-section * {
             backface-visibility: hidden;
@@ -28,10 +28,10 @@
             line-height: 1.6;
             background-color: #fff;
             color: #000;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
-        
+
         body::-webkit-scrollbar {
             display: none;
         }
@@ -349,7 +349,7 @@
             animation: fadeIn 1.2s ease-out;
             text-align: center;
         }
-        
+
         .header-logo {
             width: 320px;
             height: auto;
@@ -378,7 +378,7 @@
 
         .search-container {
             display: flex;
-            flex-wrap: wrap; 
+            flex-wrap: wrap;
             gap: 20px;
             max-width: 100%;
             margin-left: auto;
@@ -387,7 +387,7 @@
         }
 
         .search-input-container {
-            flex: 2; 
+            flex: 2;
             position: relative;
             display: flex;
             align-items: center;
@@ -397,7 +397,7 @@
             background: white;
             border: 1px solid #e5e5e5;
         }
-        
+
         .search-box {
             width: 100%;
             padding: 18px 20px;
@@ -419,7 +419,7 @@
             border-radius: 0;
             appearance: none;
         }
-        
+
         .filter-container {
             position: relative;
             display: flex;
@@ -457,22 +457,23 @@
             cursor: pointer;
             border-bottom: 1px solid #ccc;
             width: 100%;
+            transition: background-color 0.3s ease;
         }
 
         .job-card:hover {
             background-color: #f8f8f8;
         }
-        
+
         .job-card-content {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .job-left { flex: 1; }
         .job-right { flex-shrink: 0; margin-left: 40px; }
-        
+
         .published-date-card {
             font-size: 0.8rem;
             color: #888;
@@ -493,15 +494,16 @@
             color: #000;
             flex-wrap: wrap;
         }
-        
+
         .job-details span {
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        
-        .job-details span img {
-            filter: invert(1);
+
+        .job-details span svg {
+            width: 16px;
+            height: 16px;
         }
 
         .apply-btn {
@@ -514,12 +516,13 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            transition: all 0.3s ease;
         }
 
         .apply-btn:hover {
             color: #fff;
         }
-        
+
         .apply-btn::before {
             content: '';
             position: absolute;
@@ -531,7 +534,7 @@
             transition: left 0.4s ease;
             z-index: -1;
         }
-        
+
         .apply-btn:hover::before {
             left: 0;
         }
@@ -541,7 +544,7 @@
             padding: 120px 0;
             display: none;
         }
-        
+
         /* Responsive Styles */
         @media (max-width: 992px) {
             .search-container {
@@ -746,7 +749,7 @@
             const pinnedTexts = document.querySelectorAll('.pinned-text');
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
-            
+
             if (horizontalSections.length && pinnedTexts.length) {
                 let ticking = false;
                 const handleScroll = () => {
@@ -912,10 +915,22 @@
                                     <div class="published-date-card">Published on ${job.publicationDate}</div>
                                     <h3 class="job-title">${job.title}</h3>
                                     <div class="job-details">
-                                        <span><img src="https://www.svgrepo.com/show/528374/location-pin-alt-1.svg" width="16" height="16"> ${job.city}, ${job.country}</span>
-                                        <span><img src="https://www.svgrepo.com/show/528574/file-text-2.svg" width="16" height="16"> ${job.contractType}</span>
-                                        <span><img src="https://www.svgrepo.com/show/528570/clock.svg" width="16" height="16"> ${job.workSchedule}</span>
-                                        <span><img src="https://www.svgrepo.com/show/528576/briefcase.svg" width="16" height="16"> ${job.department}</span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.city}, ${job.country}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.workSchedule}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4H8C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8L16 8L16 10L10 10L10 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.contractType}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 21V19C16 17.9391 15.5786 16.9205 14.8284 16.1704C14.0783 15.4202 13.0609 15 12 15H5C3.93913 15 2.92172 15.4202 2.17157 16.1704C1.42143 16.9205 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11C10.7091 11 12.5 9.20914 12.5 7C12.5 4.79086 10.7091 3 8.5 3C6.29086 3 4.5 4.79086 4.5 7C4.5 9.20914 6.29086 11 8.5 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 8H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.department}
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="job-right">
