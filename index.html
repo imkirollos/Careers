@@ -1,2007 +1,1004 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Paragon Milano - Careers</title>
-
-    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png">
-
-    
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-
-    <style>
-
-        /* Reset and general styles */
-
-        * {
-
-            margin: 0;
-
-            padding: 0;
-
-            box-sizing: border-box;
-
-        }
-
-        
-
-        /* Performance optimizations */
-
-        .horizontal-scroll-section * {
-
-            backface-visibility: hidden;
-
-        }
-
-
-
-        html {
-
-            scroll-behavior: smooth;
-
-        }
-
-
-
-        body {
-
-            font-family: 'Marcellus', serif; /* <<< تم تغيير الخط هنا */
-
-            overflow-x: hidden;
-
-            line-height: 1.6;
-
-            background-color: #fff;
-
-            color: #000;
-
-            scrollbar-width: none;
-
-            -ms-overflow-style: none;
-
-        }
-
-        
-
-        body::-webkit-scrollbar {
-
-            display: none;
-
-        }
-
-
-
-        .careers-page-main-wrapper {
-
-            width: 100%;
-
-        }
-
-
-
-        .panel {
-
-            min-height: 100vh;
-
-            width: 100%;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: center;
-
-            align-items: center;
-
-            text-align: center;
-
-            position: relative;
-
-            padding: 40px 20px;
-
-        }
-
-
-
-        .black {
-
-            background-color: #000;
-
-            color: #fff;
-
-        }
-
-
-
-        .white {
-
-            background-color: #fff;
-
-            color: #000;
-
-        }
-
-
-
-        h1.fullscreen {
-
-            font-size: clamp(3rem, 8vw, 8rem);
-
-            margin: 0;
-
-            letter-spacing: 5px;
-
-            font-weight: bold;
-
-            line-height: 1.1;
-
-        }
-
-
-
-        .content {
-
-            max-width: 800px;
-
-            font-size: clamp(1rem, 1.2rem, 1.4rem);
-
-            line-height: 1.6;
-
-            text-align: left;
-
-            width: 100%;
-
-        }
-
-
-
-        .centered {
-
-            text-align: center;
-
-        }
-
-
-
-        .content p {
-
-            margin-bottom: 20px;
-
-        }
-
-
-
-        .content ul {
-
-            margin: 20px 0;
-
-            padding-left: 20px;
-
-        }
-
-
-
-        .content li {
-
-            margin-bottom: 12px;
-
-            text-align: left;
-
-        }
-
-
-
-        strong {
-
-            font-weight: bold;
-
-        }
-
-
-
-        em {
-
-            font-style: italic;
-
-        }
-
-
-
-        .horizontal-scroll-section {
-
-            height: 300vh;
-
-            width: 100%;
-
-            position: relative;
-
-        }
-
-
-
-        .pin-container {
-
-            position: sticky;
-
-            top: 0;
-
-            height: 100vh;
-
-            width: 100%;
-
-            display: flex;
-
-            justify-content: flex-start;
-
-            align-items: center;
-
-            overflow: hidden;
-
-        }
-
-
-
-        .pinned-text {
-
-            white-space: nowrap;
-
-            font-size: clamp(3rem, 8vw, 8rem);
-
-            letter-spacing: 5px;
-
-            font-weight: bold;
-
-            will-change: transform;
-
-            transform: translateX(100vw);
-
-            transition: transform 0.1s ease-out;
-
-        }
-
-
-
-        .first-section-logo {
-
-            position: absolute;
-
-            left: 50%;
-
-            top: 50%;
-
-            transform: translate(-50%, -50%);
-
-            z-index: 5;
-
-            opacity: 1;
-
-            transition: opacity 0.8s ease;
-
-        }
-
-
-
-        .first-section-logo.fade-out {
-
-            opacity: 0;
-
-        }
-
-
-
-        .first-section-logo img {
-
-            width: clamp(180px, 20vw, 320px);
-
-            height: auto;
-
-            object-fit: contain;
-
-        }
-
-
-
-        .logo-container {
-
-            position: absolute;
-
-            left: 50%;
-
-            top: 50%;
-
-            transform: translate(-50%, -50%);
-
-            z-index: 10;
-
-            opacity: 0;
-
-            transition: opacity 0.5s ease;
-
-        }
-
-
-
-        .logo-container.visible {
-
-            opacity: 1;
-
-        }
-
-
-
-        .logo-container img {
-
-            width: clamp(500px, 55vw, 900px);
-
-            height: auto;
-
-            object-fit: contain;
-
-        }
-
-
-
-        .white-intro {
-
-            background-color: #fff;
-
-        }
-
-
-
-        .white-intro .pinned-text {
-
-            color: #000;
-
-        }
-
-
-
-        .black .pinned-text {
-
-            color: #fff;
-
-        }
-
-
-
-        .scroll-indicator {
-
-            position: absolute;
-
-            bottom: 40px;
-
-            left: 50%;
-
-            transform: translateX(-50%);
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            opacity: 0.8;
-
-            transition: opacity 0.3s ease;
-
-            cursor: pointer;
-
-            z-index: 100;
-
-        }
-
-
-
-        .scroll-indicator:hover {
-
-            opacity: 1;
-
-        }
-
-
-
-        .scroll-text {
-
-            font-size: 1rem;
-
-            letter-spacing: 3px;
-
-            margin-bottom: 15px;
-
-            font-weight: 400;
-
-            text-transform: uppercase;
-
-        }
-
-
-
-        .scroll-arrow {
-
-            width: 3px;
-
-            height: 40px;
-
-            position: relative;
-
-            animation: scrollBounce 2.5s infinite;
-
-        }
-
-
-
-        .scroll-arrow::before {
-
-            content: '';
-
-            position: absolute;
-
-            bottom: 0;
-
-            left: 50%;
-
-            width: 3px;
-
-            height: 25px;
-
-            background: currentColor;
-
-            transform: translateX(-50%);
-
-            border-radius: 2px;
-
-        }
-
-
-
-        .scroll-arrow::after {
-
-            content: '';
-
-            position: absolute;
-
-            bottom: -2px;
-
-            left: 50%;
-
-            width: 12px;
-
-            height: 12px;
-
-            border-right: 3px solid currentColor;
-
-            border-bottom: 3px solid currentColor;
-
-            transform: translateX(-50%) rotate(45deg);
-
-            transform-origin: center;
-
-            border-radius: 0 2px 0 0;
-
-        }
-
-
-
-        @keyframes scrollBounce {
-
-            0%, 20%, 50%, 80%, 100% {
-
-                transform: translateY(0);
-
-                opacity: 1;
-
-            }
-
-            40% {
-
-                transform: translateY(-12px);
-
-                opacity: 0.7;
-
-            }
-
-            60% {
-
-                transform: translateY(-6px);
-
-                opacity: 0.9;
-
-            }
-
-        }
-
-
-
-        .black .scroll-indicator {
-
-            color: white;
-
-        }
-
-
-
-        .white .scroll-indicator {
-
-            color: black;
-
-        }
-
-
-
-        .first-section .scroll-indicator {
-
-            bottom: 60px;
-
-        }
-
-
-
-        .first-section .scroll-text {
-
-            font-size: 1.1rem;
-
-            letter-spacing: 4px;
-
-            margin-bottom: 20px;
-
-            font-weight: 300;
-
-        }
-
-
-
-        .footer {
-
-            background-color: #ffffff;
-
-            border-top: 1px solid #e0e0e0;
-
-            padding: 40px 20px;
-
-            text-align: center;
-
-            color: #666;
-
-            font-size: 0.9rem;
-
-        }
-
-
-
-        .footer-content {
-
-            max-width: 1200px;
-
-            margin: 0 auto;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            gap: 30px;
-
-        }
-
-
-
-        .footer-logo {
-
-            margin-bottom: 20px;
-
-        }
-
-
-
-        .footer-logo img {
-
-            height: 60px;
-
-            width: auto;
-
-        }
-
-
-
-        .footer-links {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            justify-content: center;
-
-            gap: 30px;
-
-            margin-bottom: 20px;
-
-        }
-
-
-
-        .footer-links a {
-
-            color: #666;
-
-            text-decoration: none;
-
-            font-size: 0.9rem;
-
-            transition: color 0.3s ease;
-
-        }
-
-
-
-        .footer-links a:hover {
-
-            color: #000;
-
-        }
-
-
-
-        .footer-brand {
-
-            font-size: 1.2rem;
-
-            font-weight: bold;
-
-            color: #000;
-
-            letter-spacing: 3px;
-
-            margin-bottom: 10px;
-
-        }
-
-
-
-        .footer-subtitle {
-
-            font-size: 0.8rem;
-
-            color: #999;
-
-            letter-spacing: 1px;
-
-        }
-
-
-
-        .container {
-
-            max-width: 100%;
-
-            margin: 0 auto;
-
-            padding: 0 60px;
-
-        }
-
-
-
-        .header {
-
-            padding: 80px 0 100px 0;
-
-            margin-bottom: 60px;
-
-            animation: fadeIn 1.2s ease-out;
-
-            text-align: center;
-
-        }
-
-
-
-        .header-logo {
-
-            width: 320px;
-
-            height: auto;
-
-            margin-bottom: 30px;
-
-        }
-
-
-
-        .header p {
-
-            text-align: center;
-
-            font-size: 1.2rem;
-
-            font-weight: 200;
-
-            letter-spacing: 1.5px;
-
-            animation: fadeInUp 1s ease-out 0.6s both;
-
-            max-width: 600px;
-
-            margin: 0 auto;
-
-            line-height: 1.8;
-
-        }
-
-
-
-        .search-section {
-
-            margin-bottom: 80px;
-
-            padding: 40px;
-
-            animation: fadeInUp 1s ease-out 0.4s both;
-
-            background-color: #fafafa;
-
-            border-radius: 0;
-
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
-
-        }
-
-
-
-        .search-container {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 20px;
-
-            max-width: 100%;
-
-            margin-left: auto;
-
-            margin-right: auto;
-
-            align-items: center;
-
-        }
-
-
-
-        .search-input-container {
-
-            flex: 2;
-
-            position: relative;
-
-            display: flex;
-
-            align-items: center;
-
-            min-width: 250px;
-
-            border-radius: 0;
-
-            overflow: hidden;
-
-            background: white;
-
-            border: 1px solid #000;
-
-        }
-
-
-
-        .search-box {
-
-            width: 100%;
-
-            padding: 18px 20px;
-
-            border: none;
-
-            background: transparent;
-
-            font-size: 0.95rem;
-
-            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
-
-        }
-
-        
-
-        .filter-select {
-
-            flex: 1;
-
-            min-width: 200px;
-
-            padding: 18px 40px 18px 25px;
-
-            border: 1px solid #000;
-
-            background: white;
-
-            font-size: 0.95rem;
-
-            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
-
-            cursor: pointer;
-
-            outline: none;
-
-            position: relative;
-
-            border-radius: 0;
-
-            appearance: none;
-
-            -webkit-appearance: none;
-
-            -moz-appearance: none;
-
-            transition: all 0.2s ease;
-
-        }
-
-        
-
-        .filter-select:hover {
-
-            border-color: #555;
-
-        }
-
-
-
-        .filter-container {
-
-            position: relative;
-
-            display: flex;
-
-            align-items: center;
-
-            flex: 1;
-
-            min-width: 200px;
-
-        }
-
-        
-
-        .filter-container::after {
-
-            content: '';
-
-            position: absolute;
-
-            right: 18px;
-
-            width: 0;
-
-            height: 0;
-
-            border-left: 5px solid transparent;
-
-            border-right: 5px solid transparent;
-
-            border-top: 6px solid #000;
-
-            pointer-events: none;
-
-            transition: transform 0.3s ease;
-
-        }
-
-        
-
-        .filter-container.open::after {
-
-            transform: rotate(180deg);
-
-        }
-
-
-
-        #cityFilterContainer {
-
-            display: none;
-
-        }
-
-
-
-        .jobs-grid {
-
-            display: grid;
-
-            gap: 0;
-
-            margin-bottom: 150px;
-
-            border-top: 1px solid #ccc;
-
-        }
-
-
-
-        .job-card {
-
-            background-color: #fff;
-
-            padding: 40px 60px;
-
-            cursor: pointer;
-
-            border-bottom: 1px solid #ccc;
-
-            width: 100%;
-
-            transition: background-color 0.3s ease;
-
-        }
-
-
-
-        .job-card:hover {
-
-            background-color: #f8f8f8;
-
-        }
-
-        
-
-        .job-card-content {
-
-            width: 100%;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-        }
-
-        
-
-        .job-left { flex: 1; }
-
-        .job-right { flex-shrink: 0; margin-left: 40px; }
-
-        
-
-        .published-date-card {
-
-            font-size: 0.8rem;
-
-            color: #888;
-
-            margin-bottom: 15px;
-
-        }
-
-
-
-        .job-title {
-
-            font-size: 1.6rem;
-
-            font-weight: 300;
-
-            margin-bottom: 15px;
-
-            text-transform: uppercase;
-
-        }
-
-
-
-        .job-details {
-
-            display: flex;
-
-            gap: 25px;
-
-            font-size: 0.9rem;
-
-            color: #000;
-
-            flex-wrap: wrap;
-
-        }
-
-        
-
-        .job-details span {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-        }
-
-        
-
-        .job-details span svg {
-
-            width: 16px;
-
-            height: 16px;
-
-        }
-
-
-
-        .apply-btn {
-
-            background-color: #ffffff;
-
-            color: #000000;
-
-            border: 1px solid #000000;
-
-            padding: 12px 25px;
-
-            font-size: 0.75rem;
-
-            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
-
-            text-transform: uppercase;
-
-            cursor: pointer;
-
-            position: relative;
-
-            overflow: hidden;
-
-            transition: all 0.3s ease;
-
-        }
-
-
-
-        .apply-btn:hover {
-
-            background-color: #000000;
-
-            color: #ffffff;
-
-            transform: translateY(-2px);
-
-        }
-
-
-
-        .no-results {
-
-            text-align: center;
-
-            padding: 120px 0;
-
-            display: none;
-
-        }
-
-        
-
-        /* Responsive Styles */
-
-        @media (max-width: 992px) {
-
-            .search-container {
-
-                flex-direction: column;
-
-                align-items: stretch;
-
-            }
-
-        }
-
-        @media (max-width: 768px) {
-
-            .panel {
-
-                padding: 20px 15px;
-
-            }
-
-            .container {
-
-                padding: 0 15px;
-
-            }
-
-            .job-card-content {
-
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                gap: 20px;
-
-            }
-
-            .job-right {
-
-                margin-left: 0;
-
-                width: 100%;
-
-            }
-
-            .apply-btn {
-
-                width: 100%;
-
-                text-align: center;
-
-            }
-
-        }
-
-
-
-    </style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragon Milano - Careers</title>
+    <link rel="icon" href="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and general styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Performance optimizations */
+        .horizontal-scroll-section * {
+            backface-visibility: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Marcellus', serif; /* <<< تم تغيير الخط هنا */
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-color: #fff;
+            color: #000;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .careers-page-main-wrapper {
+            width: 100%;
+        }
+
+        .panel {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .black {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .white {
+            background-color: #fff;
+            color: #000;
+        }
+
+        h1.fullscreen {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin: 0;
+            letter-spacing: 5px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .content {
+            max-width: 800px;
+            font-size: clamp(1rem, 1.2rem, 1.4rem);
+            line-height: 1.6;
+            text-align: left;
+            width: 100%;
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+        }
+
+        .content ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        strong {
+            font-weight: bold;
+        }
+
+        em {
+            font-style: italic;
+        }
+
+        .horizontal-scroll-section {
+            height: 300vh;
+            width: 100%;
+            position: relative;
+        }
+
+        .pin-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .pinned-text {
+            white-space: nowrap;
+            font-size: clamp(3rem, 8vw, 8rem);
+            letter-spacing: 5px;
+            font-weight: bold;
+            will-change: transform;
+            transform: translateX(100vw);
+            transition: transform 0.1s ease-out;
+        }
+
+        .first-section-logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        .first-section-logo.fade-out {
+            opacity: 0;
+        }
+
+        .first-section-logo img {
+            width: clamp(180px, 20vw, 320px);
+            height: auto;
+            object-fit: contain;
+        }
+
+        .logo-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .logo-container.visible {
+            opacity: 1;
+        }
+
+        .logo-container img {
+            width: clamp(500px, 55vw, 900px);
+            height: auto;
+            object-fit: contain;
+        }
+
+        .white-intro {
+            background-color: #fff;
+        }
+
+        .white-intro .pinned-text {
+            color: #000;
+        }
+
+        .black .pinned-text {
+            color: #fff;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
+        .scroll-text {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .scroll-arrow {
+            width: 3px;
+            height: 40px;
+            position: relative;
+            animation: scrollBounce 2.5s infinite;
+        }
+
+        .scroll-arrow::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 25px;
+            background: currentColor;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .scroll-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            border-right: 3px solid currentColor;
+            border-bottom: 3px solid currentColor;
+            transform: translateX(-50%) rotate(45deg);
+            transform-origin: center;
+            border-radius: 0 2px 0 0;
+        }
+
+        @keyframes scrollBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(-12px);
+                opacity: 0.7;
+            }
+            60% {
+                transform: translateY(-6px);
+                opacity: 0.9;
+            }
+        }
+
+        .black .scroll-indicator {
+            color: white;
+        }
+
+        .white .scroll-indicator {
+            color: black;
+        }
+
+        .first-section .scroll-indicator {
+            bottom: 60px;
+        }
+
+        .first-section .scroll-text {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #000;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .header {
+            padding: 80px 0 100px 0;
+            margin-bottom: 60px;
+            animation: fadeIn 1.2s ease-out;
+            text-align: center;
+        }
+
+        .header-logo {
+            width: 320px;
+            height: auto;
+            margin-bottom: 30px;
+        }
+
+        .header p {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 200;
+            letter-spacing: 1.5px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .search-section {
+            margin-bottom: 80px;
+            padding: 40px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            background-color: #fafafa;
+            border-radius: 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .search-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            align-items: center;
+        }
+
+        .search-input-container {
+            flex: 2;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-width: 250px;
+            border-radius: 0;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #000;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 18px 20px;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
+        }
+        
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 18px 40px 18px 25px;
+            border: 1px solid #000;
+            background: white;
+            font-size: 0.95rem;
+            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
+            cursor: pointer;
+            outline: none;
+            position: relative;
+            border-radius: 0;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-select:hover {
+            border-color: #555;
+        }
+
+        .filter-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-container::after {
+            content: '';
+            position: absolute;
+            right: 18px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid #000;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .filter-container.open::after {
+            transform: rotate(180deg);
+        }
+
+        #cityFilterContainer {
+            display: none;
+        }
+
+        .jobs-grid {
+            display: grid;
+            gap: 0;
+            margin-bottom: 150px;
+            border-top: 1px solid #ccc;
+        }
+
+        .job-card {
+            background-color: #fff;
+            padding: 40px 60px;
+            cursor: pointer;
+            border-bottom: 1px solid #ccc;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .job-card:hover {
+            background-color: #f8f8f8;
+        }
+        
+        .job-card-content {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .job-left { flex: 1; }
+        .job-right { flex-shrink: 0; margin-left: 40px; }
+        
+        .published-date-card {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 25px;
+            font-size: 0.9rem;
+            color: #000;
+            flex-wrap: wrap;
+        }
+        
+        .job-details span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .job-details span svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .apply-btn {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1px solid #000000;
+            padding: 12px 25px;
+            font-size: 0.75rem;
+            font-family: 'Marcellus', serif; /* التأكد من أن الخط مطبق هنا أيضاً */
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 120px 0;
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .search-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+        @media (max-width: 768px) {
+            .panel {
+                padding: 20px 15px;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            .job-card-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .job-right {
+                margin-left: 0;
+                width: 100%;
+            }
+            .apply-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
 </head>
-
 <body>
-
-    <div class="careers-page-main-wrapper">
-
-        <section class="horizontal-scroll-section black first-section">
-
-             <div class="pin-container">
-
-                 <h1 class="pinned-text">WELCOME TO PARAGON MILANO JOBS</h1>
-
-                 <div class="first-section-logo">
-
-                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png" alt="Paragon Milano Logo">
-
-                 </div>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="panel white">
-
-             <div class="content centered">
-
-                 <p><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
-
-                 <p>At PARAGON MILANO, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
-
-                 <p>You don't just apply to PARAGON—you audition for your own transformation. <strong>We are building more than a brand; we are crafting a global movement of individuals who refuse to be average.</strong></p>
-
-                 <p><strong>What makes you PARAGON material:</strong></p>
-
-                 <ul>
-
-                     <li>The courage to question conventional wisdom</li>
-
-                     <li>The vision to see possibility where others see obstacles</li>
-
-                     <li>The integrity to choose authenticity over approval</li>
-
-                     <li>The heart to serve something greater than yourself</li>
-
-                 </ul>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="horizontal-scroll-section black">
-
-             <div class="pin-container">
-
-                 <h1 class="pinned-text">THE FORGE WHERE LEGENDS ARE MADE</h1>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="panel white">
-
-             <div class="content centered">
-
-                 <p>Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
-
-                 <p><strong>Beyond salary, we offer:</strong></p>
-
-                 <ul>
-
-                     <li>Mentorship from industry pioneers</li>
-
-                     <li>International exposure across global operations</li>
-
-                     <li>Creative freedom to contribute to collections that speak to millions</li>
-
-                     <li>Equity participation for those who help build our legacy</li>
-
-                     <li>Flexible arrangements that honor your personal journey</li>
-
-                     <li>Innovation time for your own creative projects</li>
-
-                 </ul>
-
-                 <p>Here, your career is not separate from your calling—it <strong>IS</strong> your calling.</p>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="horizontal-scroll-section black">
-
-             <div class="pin-container">
-
-                 <h1 class="pinned-text">THE UNIVERSAL TESTAMENT</h1>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="panel white">
-
-             <div class="content centered">
-
-                 <p>When you join PARAGON MILANO, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
-
-                 <p>From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
-
-                 <p>Remember: <strong>The question is not whether you're qualified for PARAGON—the question is whether PARAGON is worthy of your dreams.</strong></p>
-
-                 <p><em><strong>Excellence is not a skill, it is an attitude.</strong></em></p>
-
-                 <p>Ready to write your chapter in the PARAGON testament?</p>
-
-             </div>
-
-             <div class="scroll-indicator">
-
-                 <div class="scroll-text">SCROLL DOWN</div>
-
-                 <div class="scroll-arrow"></div>
-
-             </div>
-
-         </section>
-
-
-
-         <section class="horizontal-scroll-section white-intro">
-
-             <div class="pin-container">
-
-                 <h1 class="pinned-text">WELCOME TO</h1>
-
-                 <div class="logo-container">
-
-                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Paragon Milano Logo">
-
-                 </div>
-
-             </div>
-
-         </section>
-
-
-
-         <div class="container" id="jobs-section">
-
-             <header class="header">
-
-                 <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Paragon Milano Logo" class="header-logo">
-
-                 <p>Be Part of the Legacy</p>
-
-             </header>
-
-
-
-             <section class="search-section">
-
-                 <div class="search-container">
-
-                     <div class="search-input-container">
-
-                         <input type="text" class="search-box" placeholder="Search by job title or keyword" id="searchInput">
-
-                     </div>
-
-                     
-
-                     <div class="filter-container">
-
-                         <select class="filter-select" id="countryFilter">
-
-                             <option value="">Select Country</option>
-
-                         </select>
-
-                     </div>
-
-
-
-                     <div class="filter-container" id="cityFilterContainer">
-
-                         <select class="filter-select" id="cityFilter">
-
-                             <option value="">Select City</option>
-
-                         </select>
-
-                     </div>
-
-                     
-
-                     <div class="filter-container">
-
-                         <select class="filter-select" id="contractFilter">
-
-                             <option value="">Contract Type</option>
-
-                         </select>
-
-                     </div>
-
-                     
-
-                     <div class="filter-container">
-
-                         <select class="filter-select" id="workScheduleFilter">
-
-                             <option value="">Work Schedule</option>
-
-                         </select>
-
-                     </div>
-
-
-
-                     <div class="filter-container">
-
-                         <select class="filter-select" id="departmentFilter">
-
-                             <option value="">All Job Functions</option>
-
-                         </select>
-
-                     </div>
-
-                 </div>
-
-             </section>
-
-
-
-             <section class="jobs-section">
-
-                 <div class="jobs-grid" id="jobsGrid"></div>
-
-                 <div class="no-results" id="noResults">
-
-                     <h3>No positions found</h3>
-
-                 </div>
-
-             </section>
-
-         </div>
-
-
-
-         <footer class="footer">
-
-             <div class="footer-content">
-
-                 <nav class="footer-links">
-
-                     <a href="#">Need help?</a>
-
-                     <a href="#">FAQ</a>
-
-                     <a href="#">Privacy Policy</a>
-
-                     <a href="https://paragonmilano.com">Back to Store</a>
-
-                 </nav>
-
-                 <div class="footer-logo">
-
-                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg"
-
-                         alt="Paragon Milano"
-
-                         style="height:40px; width:auto;">
-
-                 </div>
-
-             </div>
-
-         </footer>
-
-    </div>
-
-
-
-    <script>
-
-        document.addEventListener('DOMContentLoaded', () => {
-
-            const horizontalSections = document.querySelectorAll('.horizontal-scroll-section');
-
-            const pinnedTexts = document.querySelectorAll('.pinned-text');
-
-            const logoContainer = document.querySelector('.logo-container');
-
-            const firstSectionLogo = document.querySelector('.first-section-logo');
-
-
-
-            if (horizontalSections.length && pinnedTexts.length) {
-
-                let ticking = false;
-
-                const handleScroll = () => {
-
-                    if (!ticking) {
-
-                        requestAnimationFrame(() => {
-
-                            horizontalSections.forEach((section, index) => {
-
-                                const pinnedText = pinnedTexts[index];
-
-                                if (!pinnedText) return;
-
-
-
-                                const sectionRect = section.getBoundingClientRect();
-
-                                const sectionHeight = section.offsetHeight;
-
-                                const viewportHeight = window.innerHeight;
-
-                                
-
-                                let scrollProgress = 0;
-
-                                if (sectionRect.top <= 0 && sectionRect.bottom > viewportHeight) {
-
-                                    scrollProgress = Math.abs(sectionRect.top) / (sectionHeight - viewportHeight);
-
-                                } else if (sectionRect.top > 0) {
-
-                                    scrollProgress = 0;
-
-                                } else {
-
-                                    scrollProgress = 1;
-
-                                }
-
-                                scrollProgress = Math.max(0, Math.min(1, scrollProgress));
-
-
-
-                                const textWidth = pinnedText.scrollWidth;
-
-                                const viewportWidth = window.innerWidth;
-
-                                const maxTranslate = textWidth + viewportWidth;
-
-                                const translateX = viewportWidth - (scrollProgress * maxTranslate);
-
-                                pinnedText.style.transform = `translateX(${translateX}px)`;
-
-
-
-                                if (section.classList.contains('first-section') && firstSectionLogo) {
-
-                                    firstSectionLogo.classList.toggle('fade-out', scrollProgress > 0.05);
-
-                                }
-
-                                if (section.classList.contains('white-intro') && logoContainer) {
-
-                                    logoContainer.classList.toggle('visible', scrollProgress > 0.8 && scrollProgress < 0.95);
-
-                                }
-
-                            });
-
-                            ticking = false;
-
-                        });
-
-                        ticking = true;
-
-                    }
-
-                };
-
-                window.addEventListener('scroll', handleScroll, { passive: true });
-
-                handleScroll();
-
-            }
-
-
-
-            let allJobs = [];
-
-            let locationData = {};
-
-            let contractTypeData = {};
-
-            let workScheduleData = {};
-
-
-
-            const countryFilter = document.getElementById('countryFilter');
-
-            const cityFilter = document.getElementById('cityFilter');
-
-            const cityFilterContainer = document.getElementById('cityFilterContainer');
-
-            const departmentFilter = document.getElementById('departmentFilter');
-
-            const contractFilter = document.getElementById('contractFilter');
-
-            const workScheduleFilter = document.getElementById('workScheduleFilter');
-
-            const searchInput = document.getElementById('searchInput');
-
-
-
-            async function initializeJobs() {
-
-                try {
-
-                    const response = await fetch('jobs.json');
-
-                    allJobs = await response.json();
-
-                    processJobData();
-
-                    populateFilters();
-
-                    renderJobs(allJobs);
-
-                } catch (error) {
-
-                    console.error('Error fetching jobs:', error);
-
-                }
-
-            }
-
-
-
-            function processJobData() {
-
-                const departments = new Set();
-
-                
-
-                allJobs.forEach(job => {
-
-                    if (!locationData[job.country]) {
-
-                        locationData[job.country] = { total: 0, cities: {} };
-
-                    }
-
-                    locationData[job.country].total++;
-
-                    
-
-                    if (!locationData[job.country].cities[job.city]) {
-
-                        locationData[job.country].cities[job.city] = 0;
-
-                    }
-
-                    locationData[job.country].cities[job.city]++;
-
-                    
-
-                    departments.add(job.department);
-
-                    
-
-                    if (job.contractType && !contractTypeData[job.contractType]) {
-
-                        contractTypeData[job.contractType] = 0;
-
-                    }
-
-                    if(job.contractType) contractTypeData[job.contractType]++;
-
-
-
-                    if (job.workSchedule && !workScheduleData[job.workSchedule]) {
-
-                        workScheduleData[job.workSchedule] = 0;
-
-                    }
-
-                    if(job.workSchedule) workScheduleData[job.workSchedule]++;
-
-                });
-
-
-
-                departments.forEach(dept => {
-
-                    const option = document.createElement('option');
-
-                    option.value = dept;
-
-                    option.textContent = dept;
-
-                    departmentFilter.appendChild(option);
-
-                });
-
-                
-
-                for (const type in contractTypeData) {
-
-                    const option = document.createElement('option');
-
-                    option.value = type;
-
-                    option.textContent = `${type} (${contractTypeData[type]})`;
-
-                    contractFilter.appendChild(option);
-
-                }
-
-                
-
-                for (const schedule in workScheduleData) {
-
-                    const option = document.createElement('option');
-
-                    option.value = schedule;
-
-                    option.textContent = `${schedule} (${workScheduleData[schedule]})`;
-
-                    workScheduleFilter.appendChild(option);
-
-                }
-
-            }
-
-
-
-            function populateFilters() {
-
-                countryFilter.innerHTML = '<option value="">Select Country</option>';
-
-                for (const country in locationData) {
-
-                    const option = document.createElement('option');
-
-                    option.value = country;
-
-                    option.textContent = `${country} (${locationData[country].total})`;
-
-                    countryFilter.appendChild(option);
-
-                }
-
-            }
-
-            
-
-            function populateCities(selectedCountry) {
-
-                cityFilter.innerHTML = '<option value="">All Cities</option>';
-
-                if (selectedCountry && locationData[selectedCountry]) {
-
-                    const cities = locationData[selectedCountry].cities;
-
-                    for (const city in cities) {
-
-                        const option = document.createElement('option');
-
-                        option.value = city;
-
-                        option.textContent = `${city} (${cities[city]})`;
-
-                        cityFilter.appendChild(option);
-
-                    }
-
-                    cityFilterContainer.style.display = 'flex';
-
-                } else {
-
-                    cityFilterContainer.style.display = 'none';
-
-                }
-
-            }
-
-
-
-            function renderJobs(jobList) {
-
-                const jobsGrid = document.getElementById('jobsGrid');
-
-                const noResults = document.getElementById('noResults');
-
-                jobsGrid.innerHTML = '';
-
-
-
-                if (jobList.length === 0) {
-
-                    noResults.style.display = 'block';
-
-                } else {
-
-                    noResults.style.display = 'none';
-
-                    jobList.forEach((job) => {
-
-                        const jobCard = document.createElement('div');
-
-                        jobCard.className = 'job-card';
-
-                        jobCard.onclick = () => window.location.href = `job.html?id=${job.id}`;
-
-                        
-
-                        jobCard.innerHTML = `
-
-                            <div class="job-card-content">
-
-                                <div class="job-left">
-
-                                    <div class="published-date-card">Published on ${job.publicationDate}</div>
-
-                                    <h3 class="job-title">${job.title}</h3>
-
-                                    <div class="job-details">
-
-                                        <span>
-
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-                                            ${job.city}, ${job.country}
-
-                                        </span>
-
-                                        <span>
-
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-                                            ${job.workSchedule}
-
-                                        </span>
-
-                                        <span>
-
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4H8C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8L16 8L16 10L10 10L10 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-                                            ${job.contractType}
-
-                                        </span>
-
-                                        <span>
-
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 21V19C16 17.9391 15.5786 16.9205 14.8284 16.1704C14.0783 15.4202 13.0609 15 12 15H5C3.93913 15 2.92172 15.4202 2.17157 16.1704C1.42143 16.9205 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11C10.7091 11 12.5 9.20914 12.5 7C12.5 4.79086 10.7091 3 8.5 3C6.29086 3 4.5 4.79086 4.5 7C4.5 9.20914 6.29086 11 8.5 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 8H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-
-                                            ${job.department}
-
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="job-right">
-
-                                    <button class="apply-btn" onclick="event.stopPropagation(); window.location.href='job.html?id=${job.id}'">Apply</button>
-
-                                </div>
-
-                            </div>
-
-                        `;
-
-                        jobsGrid.appendChild(jobCard);
-
-                    });
-
-                }
-
-            }
-
-
-
-            function filterJobs() {
-
-                const searchTerm = searchInput.value.toLowerCase();
-
-                const selectedCountry = countryFilter.value;
-
-                const selectedCity = cityFilter.value;
-
-                const selectedDept = departmentFilter.value;
-
-                const selectedContract = contractFilter.value;
-
-                const selectedWorkSchedule = workScheduleFilter.value;
-
-
-
-                const filtered = allJobs.filter(job => {
-
-                    const matchesSearch = job.title.toLowerCase().includes(searchTerm) || (job.about && job.about.toLowerCase().includes(searchTerm));
-
-                    const matchesDept = !selectedDept || job.department === selectedDept;
-
-                    const matchesContract = !selectedContract || job.contractType === selectedContract;
-
-                    const matchesWorkSchedule = !selectedWorkSchedule || job.workSchedule === selectedWorkSchedule;
-
-                    
-
-                    let matchesLocation = true;
-
-                    if (selectedCity) {
-
-                        matchesLocation = job.city === selectedCity;
-
-                    } else if (selectedCountry) {
-
-                        matchesLocation = job.country === selectedCountry;
-
-                    }
-
-
-
-                    return matchesSearch && matchesDept && matchesContract && matchesWorkSchedule && matchesLocation;
-
-                });
-
-
-
-                renderJobs(filtered);
-
-            }
-
-            
-
-            document.querySelectorAll('.filter-select').forEach(select => {
-
-                const filterContainer = select.parentElement;
-
-                select.addEventListener('focus', () => {
-
-                    filterContainer.classList.add('open');
-
-                });
-
-                select.addEventListener('blur', () => {
-
-                    filterContainer.classList.remove('open');
-
-                });
-
-                // for touch devices
-
-                select.addEventListener('change', () => {
-
-                    filterContainer.classList.remove('open');
-
-                });
-
-            });
-
-
-
-            countryFilter.addEventListener('change', (e) => {
-
-                populateCities(e.target.value);
-
-                filterJobs();
-
-            });
-
-            cityFilter.addEventListener('change', filterJobs);
-
-            departmentFilter.addEventListener('change', filterJobs);
-
-            contractFilter.addEventListener('change', filterJobs);
-
-            workScheduleFilter.addEventListener('change', filterJobs);
-
-            searchInput.addEventListener('input', filterJobs);
-
-
-
-            initializeJobs();
-
-        });
-
-    </script>
-
+    <div class="careers-page-main-wrapper">
+        <section class="horizontal-scroll-section black first-section">
+             <div class="pin-container">
+                 <h1 class="pinned-text">WELCOME TO PARAGON MILANO JOBS</h1>
+                 <div class="first-section-logo">
+                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755967398/upscalemedia-transformed_mzgmrf.png" alt="Paragon Milano Logo">
+                 </div>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="panel white">
+             <div class="content centered">
+                 <p><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
+                 <p>At PARAGON MILANO, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
+                 <p>You don't just apply to PARAGON—you audition for your own transformation. <strong>We are building more than a brand; we are crafting a global movement of individuals who refuse to be average.</strong></p>
+                 <p><strong>What makes you PARAGON material:</strong></p>
+                 <ul>
+                     <li>The courage to question conventional wisdom</li>
+                     <li>The vision to see possibility where others see obstacles</li>
+                     <li>The integrity to choose authenticity over approval</li>
+                     <li>The heart to serve something greater than yourself</li>
+                 </ul>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="horizontal-scroll-section black">
+             <div class="pin-container">
+                 <h1 class="pinned-text">THE FORGE WHERE LEGENDS ARE MADE</h1>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="panel white">
+             <div class="content centered">
+                 <p>Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
+                 <p><strong>Beyond salary, we offer:</strong></p>
+                 <ul>
+                     <li>Mentorship from industry pioneers</li>
+                     <li>International exposure across global operations</li>
+                     <li>Creative freedom to contribute to collections that speak to millions</li>
+                     <li>Equity participation for those who help build our legacy</li>
+                     <li>Flexible arrangements that honor your personal journey</li>
+                     <li>Innovation time for your own creative projects</li>
+                 </ul>
+                 <p>Here, your career is not separate from your calling—it <strong>IS</strong> your calling.</p>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="horizontal-scroll-section black">
+             <div class="pin-container">
+                 <h1 class="pinned-text">THE UNIVERSAL TESTAMENT</h1>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="panel white">
+             <div class="content centered">
+                 <p>When you join PARAGON MILANO, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
+                 <p>From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
+                 <p>Remember: <strong>The question is not whether you're qualified for PARAGON—the question is whether PARAGON is worthy of your dreams.</strong></p>
+                 <p><em><strong>Excellence is not a skill, it is an attitude.</strong></em></p>
+                 <p>Ready to write your chapter in the PARAGON testament?</p>
+             </div>
+             <div class="scroll-indicator">
+                 <div class="scroll-text">SCROLL DOWN</div>
+                 <div class="scroll-arrow"></div>
+             </div>
+         </section>
+
+         <section class="horizontal-scroll-section white-intro">
+             <div class="pin-container">
+                 <h1 class="pinned-text">WELCOME TO</h1>
+                 <div class="logo-container">
+                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Paragon Milano Logo">
+                 </div>
+             </div>
+         </section>
+
+         <div class="container" id="jobs-section">
+             <header class="header">
+                 <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg" alt="Paragon Milano Logo" class="header-logo">
+                 <p>Be Part of the Legacy</p>
+             </header>
+
+             <section class="search-section">
+                 <div class="search-container">
+                     <div class="search-input-container">
+                         <input type="text" class="search-box" placeholder="Search by job title or keyword" id="searchInput">
+                     </div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="countryFilter">
+                             <option value="">Select Country</option>
+                         </select>
+                     </div>
+
+                     <div class="filter-container" id="cityFilterContainer">
+                         <select class="filter-select" id="cityFilter">
+                             <option value="">Select City</option>
+                         </select>
+                     </div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="contractFilter">
+                             <option value="">Contract Type</option>
+                         </select>
+                     </div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="workScheduleFilter">
+                             <option value="">Work Schedule</option>
+                         </select>
+                     </div>
+
+                     <div class="filter-container">
+                         <select class="filter-select" id="departmentFilter">
+                             <option value="">All Job Functions</option>
+                         </select>
+                     </div>
+                 </div>
+             </section>
+
+             <section class="jobs-section">
+                 <div class="jobs-grid" id="jobsGrid"></div>
+                 <div class="no-results" id="noResults">
+                     <h3>No positions found</h3>
+                 </div>
+             </section>
+         </div>
+
+         <footer class="footer">
+             <div class="footer-content">
+                 <nav class="footer-links">
+                     <a href="#">Need help?</a>
+                     <a href="#">FAQ</a>
+                     <a href="#">Privacy Policy</a>
+                     <a href="https://paragonmilano.com">Back to Store</a>
+                 </nav>
+                 <div class="footer-logo">
+                     <img src="https://res.cloudinary.com/dy7plafyy/image/upload/v1755966724/Screenshot_2025-08-21_182742_y1sb16.jpg"
+                         alt="Paragon Milano"
+                         style="height:40px; width:auto;">
+                 </div>
+             </div>
+         </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const horizontalSections = document.querySelectorAll('.horizontal-scroll-section');
+            const pinnedTexts = document.querySelectorAll('.pinned-text');
+            const logoContainer = document.querySelector('.logo-container');
+            const firstSectionLogo = document.querySelector('.first-section-logo');
+
+            if (horizontalSections.length && pinnedTexts.length) {
+                let ticking = false;
+                const handleScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            horizontalSections.forEach((section, index) => {
+                                const pinnedText = pinnedTexts[index];
+                                if (!pinnedText) return;
+
+                                const sectionRect = section.getBoundingClientRect();
+                                const sectionHeight = section.offsetHeight;
+                                const viewportHeight = window.innerHeight;
+                                
+                                let scrollProgress = 0;
+                                if (sectionRect.top <= 0 && sectionRect.bottom > viewportHeight) {
+                                    scrollProgress = Math.abs(sectionRect.top) / (sectionHeight - viewportHeight);
+                                } else if (sectionRect.top > 0) {
+                                    scrollProgress = 0;
+                                } else {
+                                    scrollProgress = 1;
+                                }
+                                scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+
+                                const textWidth = pinnedText.scrollWidth;
+                                const viewportWidth = window.innerWidth;
+                                const maxTranslate = textWidth + viewportWidth;
+                                const translateX = viewportWidth - (scrollProgress * maxTranslate);
+                                pinnedText.style.transform = `translateX(${translateX}px)`;
+
+                                if (section.classList.contains('first-section') && firstSectionLogo) {
+                                    firstSectionLogo.classList.toggle('fade-out', scrollProgress > 0.05);
+                                }
+                                if (section.classList.contains('white-intro') && logoContainer) {
+                                    logoContainer.classList.toggle('visible', scrollProgress > 0.8 && scrollProgress < 0.95);
+                                }
+                            });
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                };
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
+            }
+
+            let allJobs = [];
+            let locationData = {};
+            let contractTypeData = {};
+            let workScheduleData = {};
+
+            const countryFilter = document.getElementById('countryFilter');
+            const cityFilter = document.getElementById('cityFilter');
+            const cityFilterContainer = document.getElementById('cityFilterContainer');
+            const departmentFilter = document.getElementById('departmentFilter');
+            const contractFilter = document.getElementById('contractFilter');
+            const workScheduleFilter = document.getElementById('workScheduleFilter');
+            const searchInput = document.getElementById('searchInput');
+
+            async function initializeJobs() {
+                try {
+                    const response = await fetch('jobs.json');
+                    allJobs = await response.json();
+                    processJobData();
+                    populateFilters();
+                    renderJobs(allJobs);
+                } catch (error) {
+                    console.error('Error fetching jobs:', error);
+                }
+            }
+
+            function processJobData() {
+                const departments = new Set();
+                
+                allJobs.forEach(job => {
+                    if (!locationData[job.country]) {
+                        locationData[job.country] = { total: 0, cities: {} };
+                    }
+                    locationData[job.country].total++;
+                    
+                    if (!locationData[job.country].cities[job.city]) {
+                        locationData[job.country].cities[job.city] = 0;
+                    }
+                    locationData[job.country].cities[job.city]++;
+                    
+                    departments.add(job.department);
+                    
+                    if (job.contractType && !contractTypeData[job.contractType]) {
+                        contractTypeData[job.contractType] = 0;
+                    }
+                    if(job.contractType) contractTypeData[job.contractType]++;
+
+                    if (job.workSchedule && !workScheduleData[job.workSchedule]) {
+                        workScheduleData[job.workSchedule] = 0;
+                    }
+                    if(job.workSchedule) workScheduleData[job.workSchedule]++;
+                });
+
+                departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept;
+                    departmentFilter.appendChild(option);
+                });
+                
+                for (const type in contractTypeData) {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = `${type} (${contractTypeData[type]})`;
+                    contractFilter.appendChild(option);
+                }
+                
+                for (const schedule in workScheduleData) {
+                    const option = document.createElement('option');
+                    option.value = schedule;
+                    option.textContent = `${schedule} (${workScheduleData[schedule]})`;
+                    workScheduleFilter.appendChild(option);
+                }
+            }
+
+            function populateFilters() {
+                countryFilter.innerHTML = '<option value="">Select Country</option>';
+                for (const country in locationData) {
+                    const option = document.createElement('option');
+                    option.value = country;
+                    option.textContent = `${country} (${locationData[country].total})`;
+                    countryFilter.appendChild(option);
+                }
+            }
+            
+            function populateCities(selectedCountry) {
+                cityFilter.innerHTML = '<option value="">All Cities</option>';
+                if (selectedCountry && locationData[selectedCountry]) {
+                    const cities = locationData[selectedCountry].cities;
+                    for (const city in cities) {
+                        const option = document.createElement('option');
+                        option.value = city;
+                        option.textContent = `${city} (${cities[city]})`;
+                        cityFilter.appendChild(option);
+                    }
+                    cityFilterContainer.style.display = 'flex';
+                } else {
+                    cityFilterContainer.style.display = 'none';
+                }
+            }
+
+            function renderJobs(jobList) {
+                const jobsGrid = document.getElementById('jobsGrid');
+                const noResults = document.getElementById('noResults');
+                jobsGrid.innerHTML = '';
+
+                if (jobList.length === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                    jobList.forEach((job) => {
+                        const jobCard = document.createElement('div');
+                        jobCard.className = 'job-card';
+                        jobCard.onclick = () => window.location.href = `job.html?id=${job.id}`;
+                        
+                        jobCard.innerHTML = `
+                            <div class="job-card-content">
+                                <div class="job-left">
+                                    <div class="published-date-card">Published on ${job.publicationDate}</div>
+                                    <h3 class="job-title">${job.title}</h3>
+                                    <div class="job-details">
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.city}, ${job.country}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.workSchedule}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 4H8C5.79086 4 4 5.79086 4 8V16C4 18.2091 5.79086 20 8 20H16C18.2091 20 20 18.2091 20 16V8C20 5.79086 18.2091 4 16 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 8L16 8L16 10L10 10L10 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 16H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.contractType}
+                                        </span>
+                                        <span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 21V19C16 17.9391 15.5786 16.9205 14.8284 16.1704C14.0783 15.4202 13.0609 15 12 15H5C3.93913 15 2.92172 15.4202 2.17157 16.1704C1.42143 16.9205 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11C10.7091 11 12.5 9.20914 12.5 7C12.5 4.79086 10.7091 3 8.5 3C6.29086 3 4.5 4.79086 4.5 7C4.5 9.20914 6.29086 11 8.5 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 8H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16H22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            ${job.department}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="job-right">
+                                    <button class="apply-btn" onclick="event.stopPropagation(); window.location.href='job.html?id=${job.id}'">Apply</button>
+                                </div>
+                            </div>
+                        `;
+                        jobsGrid.appendChild(jobCard);
+                    });
+                }
+            }
+
+            function filterJobs() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCountry = countryFilter.value;
+                const selectedCity = cityFilter.value;
+                const selectedDept = departmentFilter.value;
+                const selectedContract = contractFilter.value;
+                const selectedWorkSchedule = workScheduleFilter.value;
+
+                const filtered = allJobs.filter(job => {
+                    const matchesSearch = job.title.toLowerCase().includes(searchTerm) || (job.about && job.about.toLowerCase().includes(searchTerm));
+                    const matchesDept = !selectedDept || job.department === selectedDept;
+                    const matchesContract = !selectedContract || job.contractType === selectedContract;
+                    const matchesWorkSchedule = !selectedWorkSchedule || job.workSchedule === selectedWorkSchedule;
+                    
+                    let matchesLocation = true;
+                    if (selectedCity) {
+                        matchesLocation = job.city === selectedCity;
+                    } else if (selectedCountry) {
+                        matchesLocation = job.country === selectedCountry;
+                    }
+
+                    return matchesSearch && matchesDept && matchesContract && matchesWorkSchedule && matchesLocation;
+                });
+
+                renderJobs(filtered);
+            }
+            
+            document.querySelectorAll('.filter-select').forEach(select => {
+                const filterContainer = select.parentElement;
+                select.addEventListener('focus', () => {
+                    filterContainer.classList.add('open');
+                });
+                select.addEventListener('blur', () => {
+                    filterContainer.classList.remove('open');
+                });
+                // for touch devices
+                select.addEventListener('change', () => {
+                    filterContainer.classList.remove('open');
+                });
+            });
+
+            countryFilter.addEventListener('change', (e) => {
+                populateCities(e.target.value);
+                filterJobs();
+            });
+            cityFilter.addEventListener('change', filterJobs);
+            departmentFilter.addEventListener('change', filterJobs);
+            contractFilter.addEventListener('change', filterJobs);
+            workScheduleFilter.addEventListener('change', filterJobs);
+            searchInput.addEventListener('input', filterJobs);
+
+            initializeJobs();
+        });
+    </script>
 </body>
-
 </html>
