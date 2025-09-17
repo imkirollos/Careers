@@ -532,7 +532,9 @@
                         const fileDiv = document.createElement('div');
                         fileDiv.className = 'selected-file';
                         fileDiv.innerHTML = `
-                            <span class="file-icon">📄</span>
+                            <span class="file-icon"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 50 50">
+<path d="M 7 2 L 7 48 L 43 48 L 43 14.59375 L 42.71875 14.28125 L 30.71875 2.28125 L 30.40625 2 Z M 9 4 L 29 4 L 29 16 L 41 16 L 41 46 L 9 46 Z M 31 5.4375 L 39.5625 14 L 31 14 Z M 15 22 L 15 24 L 35 24 L 35 22 Z M 15 28 L 15 30 L 31 30 L 31 28 Z M 15 34 L 15 36 L 35 36 L 35 34 Z"></path>
+</svg></span>
                             <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
                         `;
                         display.appendChild(fileDiv);
@@ -556,7 +558,7 @@
             submitBtn.innerHTML = 'Submitting...';
             submitBtn.disabled = true;
 
-            const scriptURL = 'https://script.google.com/macros/s/AKfycbwt4hDrWEt3dyuOQZOswRaAeqQLJLIPSeO0ejNGscsgBnXBf9gtyn_PM1GtnTwqTjAf/exec';
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzFohyVi-zH-KqUZswcKg9oz1qQO_EM_2f010Gihcqz2XoB8a9Y2wGwrNv2z5XrLLW0/exec';
             const formData = new FormData(form);
 
             fetch(scriptURL, { method: 'POST', body: formData})
@@ -590,5 +592,6 @@
 </body>
 
 </html>
+
 
 
