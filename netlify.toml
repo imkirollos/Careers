@@ -1,0 +1,15 @@
+[build]
+  # الفولدر اللي فيه الكود النهائي اللي هيتنشر (غيره حسب مشروعك)
+  publish = "dist"
+  # مكان الفانكشنز (Proxy وغيره)
+  functions = "netlify/functions"
+
+[dev]
+  functions = "netlify/functions"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/proxy/:splat"
+  status = 200
+  force = true
