@@ -17,6 +17,7 @@
             box-sizing: border-box;
         }
         
+        /* Performance optimizations */
         .horizontal-scroll-section * {
             backface-visibility: hidden;
         }
@@ -31,152 +32,53 @@
             line-height: 1.6;
             background-color: #fff;
             color: #000;
+            /* 👇 تم حذف إخفاء السكرول بار القديم عشان يظهر الجديد */
         }
         
-        /* FANCY CUSTOM SCROLLBAR */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #ffffff; }
-        ::-webkit-scrollbar-thumb { background: #000000; border: 2px solid #ffffff; }
-        ::-webkit-scrollbar-thumb:hover { background: #333333; }
-
-        /* =========================================
-           👇 FLOATING DYNAMIC NAVBAR STYLES
-           ========================================= */
-        
-        .nav-wrapper {
-            position: fixed;
-            top: 20px; /* فراغ من فوق */
-            left: 20px; /* فراغ من الشمال */
-            right: 20px; /* فراغ من اليمين */
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
+        /* 👇 1. FANCY CUSTOM SCROLLBAR */
+        /* العرض والخلفية */
+        ::-webkit-scrollbar {
+            width: 8px; /* رفيع وشيك */
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff; 
+        }
+        /* الجزء المتحرك (Thumb) */
+        ::-webkit-scrollbar-thumb {
+            background: #000000; 
+            border-radius: 0; /* حواف حادة عشان تليق بالبراند */
+            border: 2px solid #ffffff; /* مسافة بيضاء حواليه */
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333333; 
         }
 
-        .custom-navbar {
-            width: 100%;
-            height: 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 30px;
-            transition: all 0.4s ease-in-out; /* نعومة التحويل */
-            
-            /* التأثير الزجاجي (Blur) */
-            backdrop-filter: blur(12px); 
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        /* ⚪ حالة الناف بار لما تكون الخلفية سوداء (الناف يبقى أبيض) */
-        .nav-light-mode {
-            background-color: rgba(255, 255, 255, 0.85); /* أبيض شفاف */
-            color: #000000;
-        }
-        
-        /* ⚫ حالة الناف بار لما تكون الخلفية بيضاء (الناف يبقى أسود) */
-        .nav-dark-mode {
-            background-color: rgba(0, 0, 0, 0.85); /* أسود شفاف */
-            color: #ffffff;
-        }
-
-        /* التحكم في اللوجو والأيقونات بناءً على اللون */
-        .nav-light-mode .line { background-color: #000; }
-        .nav-dark-mode .line { background-color: #fff; }
-
-        .nav-light-mode .nav-item { color: #000; }
-        .nav-dark-mode .nav-item { color: #fff; }
-
-        /* Logo Handling */
-        .nav-logo img {
-            height: 22px;
-            width: auto;
-            display: block;
-            transition: filter 0.4s ease;
-        }
-
-        /* لو الناف أسود، اعكس ألوان اللوجو (عشان يبقى أبيض) */
-        .nav-dark-mode .nav-logo img {
-            filter: invert(1) brightness(2);
-        }
-        
-        /* لو الناف أبيض، خلي اللوجو أسود عادي */
-        .nav-light-mode .nav-logo img {
-            filter: invert(0);
-        }
-
-        .nav-left, .nav-right {
-            flex: 1;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-right {
-            justify-content: flex-end;
-            gap: 30px;
-        }
-
-        .nav-center {
-            flex: 0;
-        }
-
-        .nav-item {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            cursor: pointer;
-            transition: opacity 0.3s;
-        }
-
-        .nav-item:hover {
-            opacity: 0.6;
-        }
-
-        .hamburger-menu {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            cursor: pointer;
-        }
-
-        .hamburger-icon {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            width: 18px;
-        }
-
-        .line {
-            width: 100%;
-            height: 1.5px;
-            transition: background-color 0.4s ease;
-        }
-
-        @media (max-width: 768px) {
-            .nav-wrapper { top: 10px; left: 10px; right: 10px; }
-            .custom-navbar { padding: 0 15px; height: 55px; }
-            .nav-right .desktop-only { display: none; }
-        }
-
-        /* =========================================
-           END NAVBAR STYLES
-           ========================================= */
-
-        /* Animation Classes */
+        /* 👇 2. ANIMATION CLASSES (لتحريك النصوص) */
         .animate-item {
-            opacity: 0;
+            opacity: 0; /* مخفي في البداية */
             transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             will-change: transform, opacity;
         }
-        .fade-up { transform: translateY(50px); }
-        .fade-right { transform: translateX(-50px); }
+
+        /* حركة من تحت لفوق */
+        .fade-up {
+            transform: translateY(50px);
+        }
+
+        /* حركة من اليسار لليمين */
+        .fade-right {
+            transform: translateX(-50px);
+        }
+
+        /* الحالة الظاهرة */
         .animate-item.visible {
             opacity: 1;
             transform: translate(0, 0);
         }
 
-        .careers-page-main-wrapper { width: 100%; }
+        .careers-page-main-wrapper {
+            width: 100%;
+        }
 
         .panel {
             min-height: 100vh;
@@ -190,8 +92,15 @@
             padding: 40px 20px;
         }
 
-        .black { background-color: #000; color: #fff; }
-        .white { background-color: #fff; color: #000; }
+        .black {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .white {
+            background-color: #fff;
+            color: #000;
+        }
 
         h1.fullscreen {
             font-size: clamp(3rem, 8vw, 8rem);
@@ -209,12 +118,31 @@
             width: 100%;
         }
 
-        .centered { text-align: center; }
-        .content p { margin-bottom: 20px; }
-        .content ul { margin: 20px 0; padding-left: 20px; }
-        .content li { margin-bottom: 12px; text-align: left; }
-        strong { font-weight: bold; }
-        em { font-style: italic; }
+        .centered {
+            text-align: center;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+        }
+
+        .content ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        strong {
+            font-weight: bold;
+        }
+
+        em {
+            font-style: italic;
+        }
 
         .horizontal-scroll-section {
             height: 300vh;
@@ -252,7 +180,11 @@
             opacity: 1;
             transition: opacity 0.8s ease;
         }
-        .first-section-logo.fade-out { opacity: 0; }
+
+        .first-section-logo.fade-out {
+            opacity: 0;
+        }
+
         .first-section-logo img {
             width: clamp(180px, 20vw, 320px);
             height: auto;
@@ -269,16 +201,28 @@
             opacity: 0;
             transition: opacity 0.5s ease;
         }
-        .logo-container.visible { opacity: 1; }
+
+        .logo-container.visible {
+            opacity: 1;
+        }
+
         .logo-container img {
             width: clamp(500px, 55vw, 900px);
             height: auto;
             object-fit: contain;
         }
 
-        .white-intro { background-color: #fff; }
-        .white-intro .pinned-text { color: #000; }
-        .black .pinned-text { color: #fff; }
+        .white-intro {
+            background-color: #fff;
+        }
+
+        .white-intro .pinned-text {
+            color: #000;
+        }
+
+        .black .pinned-text {
+            color: #fff;
+        }
 
         .scroll-indicator {
             position: absolute;
@@ -293,7 +237,11 @@
             cursor: pointer;
             z-index: 100;
         }
-        .scroll-indicator:hover { opacity: 1; }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
         .scroll-text {
             font-size: 1rem;
             letter-spacing: 3px;
@@ -301,12 +249,14 @@
             font-weight: 400;
             text-transform: uppercase;
         }
+
         .scroll-arrow {
             width: 3px;
             height: 40px;
             position: relative;
             animation: scrollBounce 2.5s infinite;
         }
+
         .scroll-arrow::before {
             content: '';
             position: absolute;
@@ -318,6 +268,7 @@
             transform: translateX(-50%);
             border-radius: 2px;
         }
+
         .scroll-arrow::after {
             content: '';
             position: absolute;
@@ -331,14 +282,34 @@
             transform-origin: center;
             border-radius: 0 2px 0 0;
         }
+
         @keyframes scrollBounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); opacity: 1; }
-            40% { transform: translateY(-12px); opacity: 0.7; }
-            60% { transform: translateY(-6px); opacity: 0.9; }
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(-12px);
+                opacity: 0.7;
+            }
+            60% {
+                transform: translateY(-6px);
+                opacity: 0.9;
+            }
         }
-        .black .scroll-indicator { color: white; }
-        .white .scroll-indicator { color: black; }
-        .first-section .scroll-indicator { bottom: 60px; }
+
+        .black .scroll-indicator {
+            color: white;
+        }
+
+        .white .scroll-indicator {
+            color: black;
+        }
+
+        .first-section .scroll-indicator {
+            bottom: 60px;
+        }
+
         .first-section .scroll-text {
             font-size: 1.1rem;
             letter-spacing: 4px;
@@ -354,6 +325,7 @@
             color: #666;
             font-size: 0.9rem;
         }
+
         .footer-content {
             max-width: 1200px;
             margin: 0 auto;
@@ -362,8 +334,16 @@
             align-items: center;
             gap: 30px;
         }
-        .footer-logo { margin-bottom: 20px; }
-        .footer-logo img { height: 60px; width: auto; }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            width: auto;
+        }
+
         .footer-links {
             display: flex;
             flex-wrap: wrap;
@@ -371,30 +351,51 @@
             gap: 30px;
             margin-bottom: 20px;
         }
+
         .footer-links a {
             color: #666;
             text-decoration: none;
             font-size: 0.9rem;
             transition: color 0.3s ease;
         }
-        .footer-links a:hover { color: #000; }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #000;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            font-size: 0.8rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
 
         .container {
             max-width: 100%;
             margin: 0 auto;
             padding: 0 60px;
         }
+
         .header {
             padding: 80px 0 100px 0;
             margin-bottom: 60px;
             animation: fadeIn 1.2s ease-out;
             text-align: center;
         }
+
         .header-logo {
             width: 320px;
             height: auto;
             margin-bottom: 30px;
         }
+
         .header p {
             text-align: center;
             font-size: 1.2rem;
@@ -414,6 +415,7 @@
             border-radius: 0;
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
         }
+
         .search-container {
             display: flex;
             flex-wrap: wrap;
@@ -423,6 +425,7 @@
             margin-right: auto;
             align-items: center;
         }
+
         .search-input-container {
             flex: 2;
             position: relative;
@@ -434,6 +437,7 @@
             background: white;
             border: 1px solid #000;
         }
+
         .search-box {
             width: 100%;
             padding: 18px 20px;
@@ -442,6 +446,7 @@
             font-size: 0.95rem;
             font-family: 'Jost', sans-serif;
         }
+        
         .filter-select {
             flex: 1;
             min-width: 200px;
@@ -459,7 +464,11 @@
             -moz-appearance: none;
             transition: all 0.2s ease;
         }
-        .filter-select:hover { border-color: #555; }
+        
+        .filter-select:hover {
+            border-color: #555;
+        }
+
         .filter-container {
             position: relative;
             display: flex;
@@ -467,6 +476,7 @@
             flex: 1;
             min-width: 200px;
         }
+        
         .filter-container::after {
             content: '';
             position: absolute;
@@ -479,8 +489,14 @@
             pointer-events: none;
             transition: transform 0.3s ease;
         }
-        .filter-container.open::after { transform: rotate(180deg); }
-        #cityFilterContainer { display: none; }
+        
+        .filter-container.open::after {
+            transform: rotate(180deg);
+        }
+
+        #cityFilterContainer {
+            display: none;
+        }
 
         .jobs-grid {
             display: grid;
@@ -488,6 +504,7 @@
             margin-bottom: 150px;
             border-top: 1px solid #ccc;
         }
+
         .job-card {
             background-color: #fff;
             padding: 40px 60px;
@@ -496,22 +513,34 @@
             width: 100%;
             transition: background-color 0.3s ease;
         }
-        .job-card:hover { background-color: #f8f8f8; }
+
+        .job-card:hover {
+            background-color: #f8f8f8;
+        }
+        
         .job-card-content {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+        
         .job-left { flex: 1; }
         .job-right { flex-shrink: 0; margin-left: 40px; }
-        .published-date-card { font-size: 0.8rem; color: #888; margin-bottom: 15px; }
+        
+        .published-date-card {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
         .job-title {
             font-size: 1.6rem;
             font-weight: 300;
             margin-bottom: 15px;
             text-transform: uppercase;
         }
+
         .job-details {
             display: flex;
             gap: 25px;
@@ -519,8 +548,18 @@
             color: #000;
             flex-wrap: wrap;
         }
-        .job-details span { display: flex; align-items: center; gap: 8px; }
-        .job-details span svg { width: 16px; height: 16px; }
+        
+        .job-details span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .job-details span svg {
+            width: 16px;
+            height: 16px;
+        }
+
         .apply-btn {
             background-color: #ffffff;
             color: #000000;
@@ -534,56 +573,52 @@
             overflow: hidden;
             transition: all 0.3s ease;
         }
+
         .apply-btn:hover {
             background-color: #000000;
             color: #ffffff;
             transform: translateY(-2px);
         }
+
         .no-results {
             text-align: center;
             padding: 120px 0;
             display: none;
         }
+        
         @media (max-width: 992px) {
-            .search-container { flex-direction: column; align-items: stretch; }
+            .search-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
         @media (max-width: 768px) {
-            .panel { padding: 20px 15px; }
-            .container { padding: 0 15px; }
-            .job-card-content { flex-direction: column; align-items: flex-start; gap: 20px; }
-            .job-right { margin-left: 0; width: 100%; }
-            .apply-btn { width: 100%; text-align: center; }
+            .panel {
+                padding: 20px 15px;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            .job-card-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .job-right {
+                margin-left: 0;
+                width: 100%;
+            }
+            .apply-btn {
+                width: 100%;
+                text-align: center;
+            }
         }
+
     </style>
 </head>
 <body>
-    
-    <div class="nav-wrapper">
-        <nav class="custom-navbar nav-light-mode" id="dynamicNav">
-            <div class="nav-left">
-                <div class="hamburger-menu">
-                    <div class="hamburger-icon">
-                        <div class="line"></div>
-                        <div class="line"></div>
-                        <div class="line"></div>
-                    </div>
-                    <span class="nav-item">MENU</span>
-                </div>
-            </div>
-            <div class="nav-center">
-                <a href="#" class="nav-logo">
-                    <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM Logo">
-                </a>
-            </div>
-            <div class="nav-right">
-                <span class="nav-item desktop-only">ENGLISH <span style="font-size: 8px;">∨</span></span>
-                <a href="#" class="nav-item">BACK TO STORE</a>
-            </div>
-        </nav>
-    </div>
-
     <div class="careers-page-main-wrapper">
-        <section class="horizontal-scroll-section black first-section trigger-section" data-theme="black">
+        <section class="horizontal-scroll-section black first-section">
              <div class="pin-container">
                  <h1 class="pinned-text">WELCOME TO KSM JOBS</h1>
                  <div class="first-section-logo">
@@ -596,7 +631,7 @@
              </div>
          </section>
 
-         <section class="panel white trigger-section" data-theme="white">
+         <section class="panel white">
              <div class="content centered">
                  <p class="animate-item fade-up"><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
                  <p class="animate-item fade-up" style="transition-delay: 0.1s;">At KSM, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
@@ -615,7 +650,7 @@
              </div>
          </section>
 
-         <section class="horizontal-scroll-section black trigger-section" data-theme="black">
+         <section class="horizontal-scroll-section black">
              <div class="pin-container">
                  <h1 class="pinned-text">THE FORGE WHERE LEGENDS ARE MADE</h1>
              </div>
@@ -625,7 +660,7 @@
              </div>
          </section>
 
-         <section class="panel white trigger-section" data-theme="white">
+         <section class="panel white">
              <div class="content centered">
                  <p class="animate-item fade-up">Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
                  <p class="animate-item fade-right" style="transition-delay: 0.2s;"><strong>Beyond salary, we offer:</strong></p>
@@ -645,7 +680,7 @@
              </div>
          </section>
 
-         <section class="horizontal-scroll-section black trigger-section" data-theme="black">
+         <section class="horizontal-scroll-section black">
              <div class="pin-container">
                  <h1 class="pinned-text">THE UNIVERSAL TESTAMENT</h1>
              </div>
@@ -655,7 +690,7 @@
              </div>
          </section>
 
-         <section class="panel white trigger-section" data-theme="white">
+         <section class="panel white">
              <div class="content centered">
                  <p class="animate-item fade-up">When you join KSM, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
                  <p class="animate-item fade-up" style="transition-delay: 0.1s;">From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
@@ -669,7 +704,7 @@
              </div>
          </section>
 
-         <section class="horizontal-scroll-section white-intro trigger-section" data-theme="white">
+         <section class="horizontal-scroll-section white-intro">
              <div class="pin-container">
                  <h1 class="pinned-text">WELCOME TO</h1>
                  <div class="logo-container">
@@ -678,7 +713,7 @@
              </div>
          </section>
 
-         <div class="container trigger-section" id="jobs-section" data-theme="white">
+         <div class="container" id="jobs-section">
              <header class="header">
                  <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM Logo" class="header-logo">
                  <p class="animate-item fade-up">Be Part of the Legacy</p>
@@ -689,21 +724,48 @@
                      <div class="search-input-container">
                          <input type="text" class="search-box" placeholder="Search by job title or keyword" id="searchInput">
                      </div>
-                     <div class="filter-container"><select class="filter-select" id="countryFilter"><option value="">Select Country</option></select></div>
-                     <div class="filter-container" id="cityFilterContainer"><select class="filter-select" id="cityFilter"><option value="">Select City</option></select></div>
-                     <div class="filter-container"><select class="filter-select" id="contractFilter"><option value="">Contract Type</option></select></div>
-                     <div class="filter-container"><select class="filter-select" id="workScheduleFilter"><option value="">Work Schedule</option></select></div>
-                     <div class="filter-container"><select class="filter-select" id="departmentFilter"><option value="">All Job Functions</option></select></div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="countryFilter">
+                             <option value="">Select Country</option>
+                         </select>
+                     </div>
+
+                     <div class="filter-container" id="cityFilterContainer">
+                         <select class="filter-select" id="cityFilter">
+                             <option value="">Select City</option>
+                         </select>
+                     </div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="contractFilter">
+                             <option value="">Contract Type</option>
+                         </select>
+                     </div>
+                     
+                     <div class="filter-container">
+                         <select class="filter-select" id="workScheduleFilter">
+                             <option value="">Work Schedule</option>
+                         </select>
+                     </div>
+
+                     <div class="filter-container">
+                         <select class="filter-select" id="departmentFilter">
+                             <option value="">All Job Functions</option>
+                         </select>
+                     </div>
                  </div>
              </section>
 
              <section class="jobs-section">
                  <div class="jobs-grid" id="jobsGrid"></div>
-                 <div class="no-results" id="noResults"><h3>No positions found</h3></div>
+                 <div class="no-results" id="noResults">
+                     <h3>No positions found</h3>
+                 </div>
              </section>
          </div>
 
-         <footer class="footer trigger-section" data-theme="white">
+         <footer class="footer">
              <div class="footer-content">
                  <nav class="footer-links">
                      <a href="#">Need help?</a>
@@ -712,7 +774,9 @@
                      <a href="#">Back to Store</a>
                  </nav>
                  <div class="footer-logo">
-                     <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM" style="height:40px; width:auto;">
+                     <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png"
+                          alt="KSM"
+                          style="height:40px; width:auto;">
                  </div>
              </div>
          </footer>
@@ -720,56 +784,33 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const navbar = document.getElementById('dynamicNav');
-            
-            // 👇 كود مراقبة الأقسام لتغيير لون الناف بار
-            const sectionObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const theme = entry.target.getAttribute('data-theme');
-                        
-                        // لو الخلفية سوداء -> الناف أبيض (Light Mode)
-                        if (theme === 'black') {
-                            navbar.classList.remove('nav-dark-mode');
-                            navbar.classList.add('nav-light-mode');
-                        } 
-                        // لو الخلفية بيضاء -> الناف أسود (Dark Mode)
-                        else {
-                            navbar.classList.remove('nav-light-mode');
-                            navbar.classList.add('nav-dark-mode');
-                        }
-                    }
-                });
-            }, {
-                root: null,
-                rootMargin: "-90% 0px 0px 0px", // التفاعل يحصل لما القسم يلمس أعلى الشاشة
-                threshold: 0
-            });
-
-            // تفعيل المراقبة على كل الأقسام
-            document.querySelectorAll('.trigger-section').forEach(section => {
-                sectionObserver.observe(section);
-            });
-
-            // 👇 باقي الكود القديم (Animation, Scroll, Jobs Logic)...
             const horizontalSections = document.querySelectorAll('.horizontal-scroll-section');
             const pinnedTexts = document.querySelectorAll('.pinned-text');
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
 
-            const animObserver = new IntersectionObserver((entries, observer) => {
+            // 👇 دالة لمراقبة العناصر وتحريكها عند ظهورها (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // العنصر يظهر لما 15% منه يبان
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); 
+                        observer.unobserve(entry.target); // وقف مراقبة العنصر بعد ظهوره
                     }
                 });
-            }, { root: null, rootMargin: '0px', threshold: 0.15 });
+            }, observerOptions);
 
+            // تفعيل المراقبة على كل النصوص اللي واخده الكلاسات دي
             document.querySelectorAll('.animate-item').forEach(el => {
-                animObserver.observe(el);
+                observer.observe(el);
             });
 
+            // كود السكرول الأفقي القديم
             if (horizontalSections.length && pinnedTexts.length) {
                 let ticking = false;
                 const handleScroll = () => {
@@ -815,6 +856,7 @@
                 handleScroll();
             }
 
+            // باقي كود الفلتر والوظائف
             let allJobs = [];
             let locationData = {};
             let contractTypeData = {};
@@ -992,9 +1034,16 @@
             
             document.querySelectorAll('.filter-select').forEach(select => {
                 const filterContainer = select.parentElement;
-                select.addEventListener('focus', () => { filterContainer.classList.add('open'); });
-                select.addEventListener('blur', () => { filterContainer.classList.remove('open'); });
-                select.addEventListener('change', () => { filterContainer.classList.remove('open'); });
+                select.addEventListener('focus', () => {
+                    filterContainer.classList.add('open');
+                });
+                select.addEventListener('blur', () => {
+                    filterContainer.classList.remove('open');
+                });
+                // for touch devices
+                select.addEventListener('change', () => {
+                    filterContainer.classList.remove('open');
+                });
             });
 
             countryFilter.addEventListener('change', (e) => {
