@@ -27,17 +27,53 @@
         }
 
         body {
-            font-family: 'Jost', sans-serif; /* <<< تم تفعيل خط JOST */
+            font-family: 'Jost', sans-serif;
             overflow-x: hidden;
             line-height: 1.6;
             background-color: #fff;
             color: #000;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            /* 👇 تم حذف إخفاء السكرول بار القديم عشان يظهر الجديد */
         }
         
-        body::-webkit-scrollbar {
-            display: none;
+        /* 👇 1. FANCY CUSTOM SCROLLBAR */
+        /* العرض والخلفية */
+        ::-webkit-scrollbar {
+            width: 8px; /* رفيع وشيك */
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff; 
+        }
+        /* الجزء المتحرك (Thumb) */
+        ::-webkit-scrollbar-thumb {
+            background: #000000; 
+            border-radius: 0; /* حواف حادة عشان تليق بالبراند */
+            border: 2px solid #ffffff; /* مسافة بيضاء حواليه */
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333333; 
+        }
+
+        /* 👇 2. ANIMATION CLASSES (لتحريك النصوص) */
+        .animate-item {
+            opacity: 0; /* مخفي في البداية */
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+        }
+
+        /* حركة من تحت لفوق */
+        .fade-up {
+            transform: translateY(50px);
+        }
+
+        /* حركة من اليسار لليمين */
+        .fade-right {
+            transform: translateX(-50px);
+        }
+
+        /* الحالة الظاهرة */
+        .animate-item.visible {
+            opacity: 1;
+            transform: translate(0, 0);
         }
 
         .careers-page-main-wrapper {
@@ -153,7 +189,6 @@
             width: clamp(180px, 20vw, 320px);
             height: auto;
             object-fit: contain;
-            /* فلتر لعكس الألوان لو اللوجو أسود والخلفية سوداء، لكن اللوجو الجديد أسود والخلفية هنا سوداء، سنحتاج لفلتر يجعله أبيض */
             filter: invert(1); 
         }
 
@@ -409,7 +444,7 @@
             border: none;
             background: transparent;
             font-size: 0.95rem;
-            font-family: 'Jost', sans-serif; /* تحديث الخط هنا */
+            font-family: 'Jost', sans-serif;
         }
         
         .filter-select {
@@ -419,7 +454,7 @@
             border: 1px solid #000;
             background: white;
             font-size: 0.95rem;
-            font-family: 'Jost', sans-serif; /* تحديث الخط هنا */
+            font-family: 'Jost', sans-serif;
             cursor: pointer;
             outline: none;
             position: relative;
@@ -531,7 +566,7 @@
             border: 1px solid #000000;
             padding: 12px 25px;
             font-size: 0.75rem;
-            font-family: 'Jost', sans-serif; /* تحديث الخط هنا */
+            font-family: 'Jost', sans-serif;
             text-transform: uppercase;
             cursor: pointer;
             position: relative;
@@ -551,7 +586,6 @@
             display: none;
         }
         
-        /* Responsive Styles */
         @media (max-width: 992px) {
             .search-container {
                 flex-direction: column;
@@ -599,11 +633,11 @@
 
          <section class="panel white">
              <div class="content centered">
-                 <p><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
-                 <p>At KSM, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
-                 <p>You don't just apply to KSM—you audition for your own transformation. <strong>We are building more than a brand; we are crafting a global movement of individuals who refuse to be average.</strong></p>
-                 <p><strong>What makes you KSM material:</strong></p>
-                 <ul>
+                 <p class="animate-item fade-up"><strong>WE DON'T HIRE EMPLOYEES - WE RECRUIT DREAMERS</strong></p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.1s;">At KSM, we seek individuals who understand that fashion is a language, luxury is freedom, and excellence is a way of being. Just as our founder chose authenticity over approval, we recruit souls who refuse to settle for ordinary and dare to create something extraordinary.</p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.2s;">You don't just apply to KSM—you audition for your own transformation. <strong>We are building more than a brand; we are crafting a global movement of individuals who refuse to be average.</strong></p>
+                 <p class="animate-item fade-right" style="transition-delay: 0.3s;"><strong>What makes you KSM material:</strong></p>
+                 <ul class="animate-item fade-right" style="transition-delay: 0.4s;">
                      <li>The courage to question conventional wisdom</li>
                      <li>The vision to see possibility where others see obstacles</li>
                      <li>The integrity to choose authenticity over approval</li>
@@ -628,9 +662,9 @@
 
          <section class="panel white">
              <div class="content centered">
-                 <p>Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
-                 <p><strong>Beyond salary, we offer:</strong></p>
-                 <ul>
+                 <p class="animate-item fade-up">Our workspace is not an office—it's a creative laboratory where dreams take tangible form through collaborative innovation. <strong>We believe that when passionate individuals align their personal mission with a greater purpose, magic happens.</strong></p>
+                 <p class="animate-item fade-right" style="transition-delay: 0.2s;"><strong>Beyond salary, we offer:</strong></p>
+                 <ul class="animate-item fade-right" style="transition-delay: 0.3s;">
                      <li>Mentorship from industry pioneers</li>
                      <li>International exposure across global operations</li>
                      <li>Creative freedom to contribute to collections that speak to millions</li>
@@ -638,7 +672,7 @@
                      <li>Flexible arrangements that honor your personal journey</li>
                      <li>Innovation time for your own creative projects</li>
                  </ul>
-                 <p>Here, your career is not separate from your calling—it <strong>IS</strong> your calling.</p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.4s;">Here, your career is not separate from your calling—it <strong>IS</strong> your calling.</p>
              </div>
              <div class="scroll-indicator">
                  <div class="scroll-text">SCROLL DOWN</div>
@@ -658,11 +692,11 @@
 
          <section class="panel white">
              <div class="content centered">
-                 <p>When you join KSM, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
-                 <p>From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
-                 <p>Remember: <strong>The question is not whether you're qualified for KSM—the question is whether KSM is worthy of your dreams.</strong></p>
-                 <p><em><strong>Excellence is not a skill, it is an attitude.</strong></em></p>
-                 <p>Ready to write your chapter in the KSM testament?</p>
+                 <p class="animate-item fade-up">When you join KSM, you become a co-author in a living testament to human potential. Your unique story doesn't just add to our diversity; it becomes an essential thread in our evolving narrative.</p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.1s;">From Tokyo to Lagos, Stockholm to São Paulo—<strong>if you carry the flame of authentic ambition, you speak our language.</strong> We are not just building a fashion brand; we are creating a sanctuary for those who understand that true luxury lies in the courage to be yourself.</p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.2s;">Remember: <strong>The question is not whether you're qualified for KSM—the question is whether KSM is worthy of your dreams.</strong></p>
+                 <p class="animate-item fade-right" style="transition-delay: 0.3s;"><em><strong>Excellence is not a skill, it is an attitude.</strong></em></p>
+                 <p class="animate-item fade-up" style="transition-delay: 0.4s;">Ready to write your chapter in the KSM testament?</p>
              </div>
              <div class="scroll-indicator">
                  <div class="scroll-text">SCROLL DOWN</div>
@@ -682,7 +716,7 @@
          <div class="container" id="jobs-section">
              <header class="header">
                  <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM Logo" class="header-logo">
-                 <p>Be Part of the Legacy</p>
+                 <p class="animate-item fade-up">Be Part of the Legacy</p>
              </header>
 
              <section class="search-section">
@@ -755,6 +789,28 @@
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
 
+            // 👇 دالة لمراقبة العناصر وتحريكها عند ظهورها (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // العنصر يظهر لما 15% منه يبان
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // وقف مراقبة العنصر بعد ظهوره
+                    }
+                });
+            }, observerOptions);
+
+            // تفعيل المراقبة على كل النصوص اللي واخده الكلاسات دي
+            document.querySelectorAll('.animate-item').forEach(el => {
+                observer.observe(el);
+            });
+
+            // كود السكرول الأفقي القديم
             if (horizontalSections.length && pinnedTexts.length) {
                 let ticking = false;
                 const handleScroll = () => {
@@ -800,6 +856,7 @@
                 handleScroll();
             }
 
+            // باقي كود الفلتر والوظائف
             let allJobs = [];
             let locationData = {};
             let contractTypeData = {};
@@ -1004,5 +1061,3 @@
     </script>
 </body>
 </html>
-
-.
