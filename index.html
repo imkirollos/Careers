@@ -32,45 +32,120 @@
             line-height: 1.6;
             background-color: #fff;
             color: #000;
-            /* 👇 تم حذف إخفاء السكرول بار القديم عشان يظهر الجديد */
         }
         
-        /* 👇 1. FANCY CUSTOM SCROLLBAR */
-        /* العرض والخلفية */
+        /* FANCY CUSTOM SCROLLBAR */
         ::-webkit-scrollbar {
-            width: 8px; /* رفيع وشيك */
+            width: 8px;
         }
         ::-webkit-scrollbar-track {
             background: #ffffff; 
         }
-        /* الجزء المتحرك (Thumb) */
         ::-webkit-scrollbar-thumb {
             background: #000000; 
-            border-radius: 0; /* حواف حادة عشان تليق بالبراند */
-            border: 2px solid #ffffff; /* مسافة بيضاء حواليه */
+            border-radius: 0;
+            border: 2px solid #ffffff;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #333333; 
         }
 
-        /* 👇 2. ANIMATION CLASSES (لتحريك النصوص) */
+        /* 👇 GUCCI STYLE NAVBAR CSS */
+        .custom-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-left, .nav-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            gap: 30px;
+        }
+
+        .nav-center {
+            flex: 0;
+        }
+
+        .nav-item {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .nav-item:hover {
+            opacity: 0.6;
+        }
+
+        /* Hamburger Icon */
+        .hamburger-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 18px;
+        }
+
+        .line {
+            width: 100%;
+            height: 1.5px;
+            background-color: #000;
+        }
+
+        /* Logo inside Navbar */
+        .nav-logo img {
+            height: 25px; /* حجم اللوجو مناسب للناف */
+            width: auto;
+            display: block;
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            .custom-navbar {
+                padding: 0 20px;
+                height: 60px;
+            }
+            .nav-right .desktop-only {
+                display: none;
+            }
+            .nav-logo img {
+                height: 20px;
+            }
+        }
+
+        /* ANIMATION CLASSES */
         .animate-item {
-            opacity: 0; /* مخفي في البداية */
+            opacity: 0;
             transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             will-change: transform, opacity;
         }
-
-        /* حركة من تحت لفوق */
-        .fade-up {
-            transform: translateY(50px);
-        }
-
-        /* حركة من اليسار لليمين */
-        .fade-right {
-            transform: translateX(-50px);
-        }
-
-        /* الحالة الظاهرة */
+        .fade-up { transform: translateY(50px); }
+        .fade-right { transform: translateX(-50px); }
         .animate-item.visible {
             opacity: 1;
             transform: translate(0, 0);
@@ -617,6 +692,28 @@
     </style>
 </head>
 <body>
+    <nav class="custom-navbar">
+        <div class="nav-left">
+            <div class="hamburger-menu">
+                <div class="hamburger-icon">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+                <span class="nav-item">MENU</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="#" class="nav-logo">
+                <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM Logo">
+            </a>
+        </div>
+        <div class="nav-right">
+            <span class="nav-item desktop-only">ENGLISH <span style="font-size: 8px;">∨</span></span>
+            <a href="#" class="nav-item">BACK TO STORE</a>
+        </div>
+    </nav>
+
     <div class="careers-page-main-wrapper">
         <section class="horizontal-scroll-section black first-section">
              <div class="pin-container">
@@ -789,28 +886,25 @@
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
 
-            // 👇 دالة لمراقبة العناصر وتحريكها عند ظهورها (Intersection Observer)
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
-                threshold: 0.15 // العنصر يظهر لما 15% منه يبان
+                threshold: 0.15 
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // وقف مراقبة العنصر بعد ظهوره
+                        observer.unobserve(entry.target); 
                     }
                 });
             }, observerOptions);
 
-            // تفعيل المراقبة على كل النصوص اللي واخده الكلاسات دي
             document.querySelectorAll('.animate-item').forEach(el => {
                 observer.observe(el);
             });
 
-            // كود السكرول الأفقي القديم
             if (horizontalSections.length && pinnedTexts.length) {
                 let ticking = false;
                 const handleScroll = () => {
@@ -856,7 +950,6 @@
                 handleScroll();
             }
 
-            // باقي كود الفلتر والوظائف
             let allJobs = [];
             let locationData = {};
             let contractTypeData = {};
