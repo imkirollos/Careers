@@ -9,100 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
     <style>
         /* Reset and general styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        /* 🔥 ULTRA MINIMAL NAVIGATION BAR */
-        .main-nav {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            z-index: 1000;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-        }
-
-        .nav-container {
-            max-width: calc(100% - 24px);
-            margin: 0 auto;
-            padding: 0 20px;
-            height: 44px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(25px) saturate(180%);
-            -webkit-backdrop-filter: blur(25px) saturate(180%);
-            pointer-events: auto;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 0.5px solid;
-        }
-
-        /* Default state - for black backgrounds (white nav) */
-        .nav-container {
-            background-color: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* White background state (black nav) */
-        .main-nav.on-white .nav-container {
-            background-color: rgba(0, 0, 0, 0.05);
-            border-color: rgba(0, 0, 0, 0.1);
-        }
-
-        .nav-logo {
-            height: 24px;
-            width: auto;
-            transition: all 0.3s ease;
-        }
-
-        /* Default - white logo for black backgrounds */
-        .nav-logo {
-            filter: invert(1) brightness(1.1);
-        }
-
-        /* Black logo for white backgrounds */
-        .main-nav.on-white .nav-logo {
-            filter: invert(0) brightness(0.1);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 400;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        }
-
-        /* Default - white text for black backgrounds */
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .nav-links a:hover {
-            color: rgba(255, 255, 255, 1);
-        }
-
-        /* Black text for white backgrounds */
-        .main-nav.on-white .nav-links a {
-            color: rgba(0, 0, 0, 0.85);
-        }
-
-        .main-nav.on-white .nav-links a:hover {
-            color: rgba(0, 0, 0, 1);
         }
 
         /* Performance optimizations */
@@ -673,12 +586,6 @@
                 flex-direction: column;
                 align-items: stretch;
             }
-            .nav-links {
-                gap: 18px;
-            }
-            .nav-links a {
-                font-size: 0.75rem;
-            }
         }
         @media (max-width: 768px) {
             .panel {
@@ -700,36 +607,12 @@
                 width: 100%;
                 text-align: center;
             }
-            .nav-links {
-                gap: 12px;
-            }
-            .nav-links a {
-                font-size: 0.7rem;
-            }
-            .nav-container {
-                padding: 0 15px;
-                height: 40px;
-            }
-            .nav-logo {
-                height: 20px;
-            }
         }
-
     </style>
 </head>
 <body>
-    <!-- 🔥 ULTRA MINIMAL NAVIGATION -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM" class="nav-logo">
-            <ul class="nav-links">
-                <li><a href="#jobs-section">Jobs</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Culture</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <!-- 🔥 استدعاء Header من ملف خارجي -->
+    <div id="header-placeholder"></div>
 
     <div class="careers-page-main-wrapper">
         <section class="horizontal-scroll-section black first-section">
@@ -897,38 +780,25 @@
     </div>
 
     <script>
+        // 🔥 استدعاء Header من ملف خارجي
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                
+                // تشغيل السكريبت الخاص بالـ Header بعد التحميل
+                const headerScript = document.querySelector('#header-placeholder script');
+                if (headerScript) {
+                    eval(headerScript.innerHTML);
+                }
+            })
+            .catch(error => console.error('Error loading header:', error));
+
         document.addEventListener('DOMContentLoaded', () => {
             const horizontalSections = document.querySelectorAll('.horizontal-scroll-section');
             const pinnedTexts = document.querySelectorAll('.pinned-text');
             const logoContainer = document.querySelector('.logo-container');
             const firstSectionLogo = document.querySelector('.first-section-logo');
-            const mainNav = document.querySelector('.main-nav');
-
-            // 🔥 NAV COLOR SWITCH BASED ON BACKGROUND
-            function updateNavColor() {
-                const navRect = mainNav.getBoundingClientRect();
-                const navCenter = navRect.top + (navRect.height / 2);
-                
-                // Check all sections to see which one is behind the nav
-                const allSections = document.querySelectorAll('.horizontal-scroll-section, .panel, .container, .footer');
-                
-                for (let section of allSections) {
-                    const rect = section.getBoundingClientRect();
-                    
-                    // If nav center is within this section
-                    if (navCenter >= rect.top && navCenter <= rect.bottom) {
-                        if (section.classList.contains('white') || 
-                            section.classList.contains('white-intro') || 
-                            section.classList.contains('container') || 
-                            section.classList.contains('footer')) {
-                            mainNav.classList.add('on-white');
-                        } else {
-                            mainNav.classList.remove('on-white');
-                        }
-                        break;
-                    }
-                }
-            }
 
             // Intersection Observer for animations
             const observerOptions = {
@@ -956,9 +826,6 @@
                 const handleScroll = () => {
                     if (!ticking) {
                         requestAnimationFrame(() => {
-                            // Update nav color
-                            updateNavColor();
-
                             horizontalSections.forEach((section, index) => {
                                 const pinnedText = pinnedTexts[index];
                                 if (!pinnedText) return;
