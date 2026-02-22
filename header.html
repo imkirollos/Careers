@@ -18,6 +18,8 @@
 
         body {
             font-family: 'Jost', sans-serif;
+            background-color: #111;
+            height: 200vh; 
         }
 
         /* 🔥 ULTRA MINIMAL NAVIGATION BAR */
@@ -35,41 +37,33 @@
             max-width: calc(100% - 24px);
             margin: 0 auto;
             padding: 0 20px;
-            height: 44px;
+            height: 64px; /* 🔥 كبرنا ارتفاع الهيدر عشان اللوجو ياخد راحته */
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end; 
             align-items: center;
-            backdrop-filter: blur(25px) saturate(180%);
-            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            background-color: transparent;
+            border: none;
+            position: relative; 
             pointer-events: auto;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 0.5px solid;
-        }
-
-        /* Default state - for black backgrounds (white nav) */
-        .nav-container {
-            background-color: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        /* White background state (black nav) */
-        .main-nav.on-white .nav-container {
-            background-color: rgba(0, 0, 0, 0.05);
-            border-color: rgba(0, 0, 0, 0.1);
         }
 
         .nav-logo {
-            height: 24px;
+            height: 40px; /* 🔥 هنا كبرنا اللوجو للشاشات الكبيرة */
             width: auto;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
             transition: all 0.3s ease;
         }
 
-        /* Default - white logo for black backgrounds */
+        /* Default - white logo for dark backgrounds */
         .nav-logo {
             filter: invert(1) brightness(1.1);
         }
 
-        /* Black logo for white backgrounds */
+        /* Black logo for light backgrounds */
         .main-nav.on-white .nav-logo {
             filter: invert(0) brightness(0.1);
         }
@@ -90,7 +84,7 @@
             text-transform: uppercase;
         }
 
-        /* Default - white text for black backgrounds */
+        /* Default - white text for dark backgrounds */
         .nav-links a {
             color: rgba(255, 255, 255, 0.85);
         }
@@ -99,7 +93,7 @@
             color: rgba(255, 255, 255, 1);
         }
 
-        /* Black text for white backgrounds */
+        /* Black text for light backgrounds */
         .main-nav.on-white .nav-links a {
             color: rgba(0, 0, 0, 0.85);
         }
@@ -126,16 +120,15 @@
             }
             .nav-container {
                 padding: 0 15px;
-                height: 40px;
+                height: 54px; /* 🔥 كبرنا الهيدر في الموبايل */
             }
             .nav-logo {
-                height: 20px;
+                height: 28px; /* 🔥 كبرنا اللوجو في الموبايل */
             }
         }
     </style>
 </head>
 <body>
-    <!-- 🔥 ULTRA MINIMAL NAVIGATION -->
     <nav class="main-nav">
         <div class="nav-container">
             <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM" class="nav-logo">
@@ -148,6 +141,9 @@
         </div>
     </nav>
 
+    <section style="height: 100vh;"></section>
+    <section class="white" style="height: 100vh; background: white;"></section>
+
     <script>
         // 🔥 NAV COLOR SWITCH BASED ON BACKGROUND
         function updateNavColor() {
@@ -155,28 +151,31 @@
             const navRect = mainNav.getBoundingClientRect();
             const navCenter = navRect.top + (navRect.height / 2);
             
-            // Check all sections to see which one is behind the nav
-            const allSections = document.querySelectorAll('.horizontal-scroll-section, .panel, .container, .footer');
+            const allSections = document.querySelectorAll('.horizontal-scroll-section, .panel, .container, .footer, .white');
             
+            let isOverWhiteSection = false;
+
             for (let section of allSections) {
                 const rect = section.getBoundingClientRect();
                 
-                // If nav center is within this section
                 if (navCenter >= rect.top && navCenter <= rect.bottom) {
                     if (section.classList.contains('white') || 
                         section.classList.contains('white-intro') || 
                         section.classList.contains('container') || 
                         section.classList.contains('footer')) {
-                        mainNav.classList.add('on-white');
-                    } else {
-                        mainNav.classList.remove('on-white');
+                        isOverWhiteSection = true;
                     }
                     break;
                 }
             }
+
+            if (isOverWhiteSection) {
+                mainNav.classList.add('on-white');
+            } else {
+                mainNav.classList.remove('on-white');
+            }
         }
 
-        // Update nav color on scroll
         let ticking = false;
         window.addEventListener('scroll', () => {
             if (!ticking) {
@@ -188,7 +187,6 @@
             }
         }, { passive: true });
 
-        // Initial update
         updateNavColor();
     </script>
 </body>
