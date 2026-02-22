@@ -168,23 +168,236 @@
             </section>
         </div>
 
+
         <footer class="footer">
             <div class="footer-content">
-                <nav class="footer-links">
-                    <a href="#">Need help?</a>
-                    <a href="#">FAQ</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Back to Store</a>
+
+                <!-- Main Nav Row -->
+                <nav class="footer-links" id="footerNav">
+                    <div class="footer-item">
+                        <button class="footer-link-btn" data-target="help-sub">Need help?</button>
+                    </div>
+                    <div class="footer-item">
+                        <button class="footer-link-btn" data-target="faq-sub">FAQ</button>
+                    </div>
+                    <div class="footer-item">
+                        <button class="footer-link-btn" data-target="legal-sub">Legal Area</button>
+                    </div>
+                    <div class="footer-item">
+                        <button class="footer-link-btn" data-target="social-sub">Follow Us</button>
+                    </div>
+                    <div class="footer-item">
+                        <a href="https://kirollosmaher.com" class="footer-link-btn plain" target="_blank" rel="noopener">Back to Store ↗</a>
+                    </div>
                 </nav>
-                <div class="footer-logo">
-                    <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png"
-                         alt="KSM" style="height:40px; width:auto;">
+
+                <!-- Sub Rows (hidden by default, appear below nav) -->
+                <div class="footer-sub-row" id="help-sub">
+                    <a href="#">Contact Support</a>
+                    <a href="#">Application Status</a>
+                    <a href="#">Interview Prep</a>
+                    <a href="#">Accessibility</a>
                 </div>
+
+                <div class="footer-sub-row" id="faq-sub">
+                    <a href="#">How to Apply</a>
+                    <a href="#">Hiring Process</a>
+                    <a href="#">Relocation Support</a>
+                    <a href="#">Internship Programs</a>
+                </div>
+
+                <div class="footer-sub-row" id="legal-sub">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Code of Ethics</a>
+                    <a href="#">Equal Opportunity</a>
+                    <a href="#">Data Protection (GDPR)</a>
+                </div>
+
+                <div class="footer-sub-row" id="social-sub">
+                    <a href="#" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        Instagram
+                    </a>
+                    <a href="#" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+                        TikTok
+                    </a>
+                    <a href="#" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="#" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        X (Twitter)
+                    </a>
+                </div>
+
+                <!-- Footer Logo -->
+                <div class="footer-logo">
+                    <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1771782237/-_orabrg.png"
+                         alt="KSM" style="height:40px; width:auto; margin-top: 40px;">
+                </div>
+
+                <p class="footer-copy">© 2025 Kirollos Ameh Maher. All rights reserved.</p>
             </div>
         </footer>
     </div>
 
     <!-- ✅ JS خارجي -->
     <script src="scripts/careers.js" defer></script>
+
+    <script>
+        // ========== FOOTER EXPANDABLE LINKS ==========
+        document.querySelectorAll('.footer-link-btn[data-target]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.target;
+                const targetRow = document.getElementById(targetId);
+                const parentItem = btn.closest('.footer-item');
+                const isOpen = targetRow.classList.contains('open');
+
+                // Close all open rows and reset active states
+                document.querySelectorAll('.footer-sub-row.open').forEach(row => row.classList.remove('open'));
+                document.querySelectorAll('.footer-item.active').forEach(item => item.classList.remove('active'));
+
+                // Toggle current
+                if (!isOpen) {
+                    targetRow.classList.add('open');
+                    parentItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <style>
+        /* ========== FOOTER STYLES ========== */
+        .footer {
+            background-color: #fff;
+            padding: 0;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .footer-content {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0;
+            margin: 0;
+            width: 100%;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .footer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-link-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #000;
+            padding: 26px 36px;
+            transition: opacity 0.25s ease;
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+
+        .footer-link-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+
+        .footer-link-btn:hover::after,
+        .footer-item.active .footer-link-btn::after {
+            width: calc(100% - 72px);
+        }
+
+        .footer-link-btn:hover { opacity: 0.6; }
+        .footer-item.active .footer-link-btn { opacity: 0.4; }
+
+        /* Sub row - full width below nav */
+        .footer-sub-row {
+            display: none;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0 50px;
+            padding: 22px 20px 26px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #fafafa;
+        }
+
+        .footer-sub-row.open {
+            display: flex;
+            animation: subFadeIn 0.3s ease;
+        }
+
+        @keyframes subFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-sub-row a {
+            font-size: 0.68rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #999;
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-sub-row a:hover { color: #000; }
+
+        .footer-sub-row a svg {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+        }
+
+        .footer-logo { margin: 0; }
+
+        .footer-copy {
+            font-size: 0.65rem;
+            color: #ccc;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 16px 0 30px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-link-btn { padding: 20px 18px; font-size: 0.65rem; letter-spacing: 1.5px; }
+            .footer-sub-row { gap: 0 24px; }
+        }
+    </style>
 </body>
 </html>

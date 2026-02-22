@@ -19,53 +19,55 @@
         body {
             font-family: 'Jost', sans-serif;
             background-color: #111;
-            height: 200vh; 
+            height: 200vh;
         }
 
-        /* 🔥 ULTRA MINIMAL NAVIGATION BAR */
+        /* ========== NAV BAR ========== */
         .main-nav {
             position: fixed;
             top: 12px;
             left: 12px;
             right: 12px;
             z-index: 1000;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .nav-container {
             max-width: calc(100% - 24px);
             margin: 0 auto;
             padding: 0 20px;
-            height: 64px; /* 🔥 كبرنا ارتفاع الهيدر عشان اللوجو ياخد راحته */
+            height: 64px;
             display: flex;
-            justify-content: flex-end; 
+            justify-content: flex-end;
             align-items: center;
             background-color: transparent;
-            border: none;
-            position: relative; 
+            position: relative;
             pointer-events: auto;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* ========== LOGO ========== */
         .nav-logo {
-            height: 40px; /* 🔥 هنا كبرنا اللوجو للشاشات الكبيرة */
+            height: 40px;
             width: auto;
             position: absolute;
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            transition: all 0.3s ease;
-        }
-
-        /* Default - white logo for dark backgrounds */
-        .nav-logo {
+            transition: filter 0.4s ease;
             filter: invert(1) brightness(1.1);
         }
 
-        /* Black logo for light backgrounds */
         .main-nav.on-white .nav-logo {
             filter: invert(0) brightness(0.1);
+        }
+
+        /* ========== NAV RIGHT (links + language) ========== */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
 
         .nav-links {
@@ -80,64 +82,182 @@
             font-size: 0.8rem;
             font-weight: 400;
             letter-spacing: 0.5px;
-            transition: all 0.3s ease;
             text-transform: uppercase;
-        }
-
-        /* Default - white text for dark backgrounds */
-        .nav-links a {
             color: rgba(255, 255, 255, 0.85);
+            transition: color 0.3s ease;
         }
 
         .nav-links a:hover {
             color: rgba(255, 255, 255, 1);
         }
 
-        /* Black text for light backgrounds */
         .main-nav.on-white .nav-links a {
-            color: rgba(0, 0, 0, 0.85);
+            color: rgba(0, 0, 0, 0.75);
         }
 
         .main-nav.on-white .nav-links a:hover {
             color: rgba(0, 0, 0, 1);
         }
 
+        /* ========== LANGUAGE SELECTOR ========== */
+        .lang-selector {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+            transition: color 0.3s ease;
+            padding: 4px 0;
+        }
+
+        .lang-btn:hover {
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .main-nav.on-white .lang-btn {
+            color: rgba(0, 0, 0, 0.75);
+        }
+
+        .main-nav.on-white .lang-btn:hover {
+            color: rgba(0, 0, 0, 1);
+        }
+
+        /* Arrow icon */
+        .lang-btn svg {
+            width: 10px;
+            height: 10px;
+            transition: transform 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .lang-selector.open .lang-btn svg {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown */
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.08);
+            min-width: 110px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .lang-selector.open .lang-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 0.75rem;
+            font-family: 'Jost', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: rgba(0,0,0,0.75);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .lang-dropdown a:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        .lang-dropdown a.active {
+            color: #000;
+            font-weight: 500;
+        }
+
+        .lang-flag {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        /* Divider between items */
+        .lang-dropdown a + a {
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ========== RESPONSIVE ========== */
         @media (max-width: 992px) {
-            .nav-links {
-                gap: 18px;
-            }
-            .nav-links a {
-                font-size: 0.75rem;
-            }
+            .nav-links { gap: 18px; }
+            .nav-links a { font-size: 0.75rem; }
+            .nav-right { gap: 18px; }
         }
 
         @media (max-width: 768px) {
-            .nav-links {
-                gap: 12px;
-            }
-            .nav-links a {
-                font-size: 0.7rem;
-            }
-            .nav-container {
-                padding: 0 15px;
-                height: 54px; /* 🔥 كبرنا الهيدر في الموبايل */
-            }
-            .nav-logo {
-                height: 28px; /* 🔥 كبرنا اللوجو في الموبايل */
-            }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 0.7rem; }
+            .lang-btn { font-size: 0.7rem; }
+            .nav-container { padding: 0 15px; height: 54px; }
+            .nav-logo { height: 28px; }
+            .nav-right { gap: 12px; }
         }
     </style>
 </head>
 <body>
     <nav class="main-nav">
         <div class="nav-container">
+            <!-- Logo (centered) -->
             <img src="https://res.cloudinary.com/dv3f33hvk/image/upload/v1768060865/a7aa1_ws96bd.png" alt="KSM" class="nav-logo">
-            <ul class="nav-links">
-                <li><a href="#jobs-section">Jobs</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Culture</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
+
+            <!-- Right side: Links + Language -->
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Culture</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+
+                <!-- Language Selector -->
+                <div class="lang-selector" id="langSelector">
+                    <button class="lang-btn" id="langBtn" aria-label="Select language">
+                        <span id="currentLang">EN</span>
+                        <svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" class="active" data-lang="EN">
+                            <span class="lang-flag">🇬🇧</span> English
+                        </a>
+                        <a href="#" data-lang="AR">
+                            <span class="lang-flag">🇸🇦</span> العربية
+                        </a>
+                        <a href="#" data-lang="FR">
+                            <span class="lang-flag">🇫🇷</span> Français
+                        </a>
+                        <a href="#" data-lang="DE">
+                            <span class="lang-flag">🇩🇪</span> Deutsch
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
@@ -145,35 +265,36 @@
     <section class="white" style="height: 100vh; background: white;"></section>
 
     <script>
-        // 🔥 NAV COLOR SWITCH BASED ON BACKGROUND
+        // ========== SMART NAV COLOR SWITCH ==========
         function updateNavColor() {
             const mainNav = document.querySelector('.main-nav');
             const navRect = mainNav.getBoundingClientRect();
             const navCenter = navRect.top + (navRect.height / 2);
-            
-            const allSections = document.querySelectorAll('.horizontal-scroll-section, .panel, .container, .footer, .white');
-            
-            let isOverWhiteSection = false;
+
+            const allSections = document.querySelectorAll(
+                '.horizontal-scroll-section, .panel, .container, .footer, .white, .white-intro, [style*="background: white"], [style*="background:#fff"], [style*="background-color: white"]'
+            );
+
+            let isOverWhite = false;
 
             for (let section of allSections) {
                 const rect = section.getBoundingClientRect();
-                
                 if (navCenter >= rect.top && navCenter <= rect.bottom) {
-                    if (section.classList.contains('white') || 
-                        section.classList.contains('white-intro') || 
-                        section.classList.contains('container') || 
-                        section.classList.contains('footer')) {
-                        isOverWhiteSection = true;
+                    if (
+                        section.classList.contains('white') ||
+                        section.classList.contains('white-intro') ||
+                        section.classList.contains('container') ||
+                        section.classList.contains('footer') ||
+                        section.style.background === 'white' ||
+                        getComputedStyle(section).backgroundColor === 'rgb(255, 255, 255)'
+                    ) {
+                        isOverWhite = true;
                     }
                     break;
                 }
             }
 
-            if (isOverWhiteSection) {
-                mainNav.classList.add('on-white');
-            } else {
-                mainNav.classList.remove('on-white');
-            }
+            mainNav.classList.toggle('on-white', isOverWhite);
         }
 
         let ticking = false;
@@ -188,6 +309,46 @@
         }, { passive: true });
 
         updateNavColor();
+
+
+        // ========== LANGUAGE SELECTOR ==========
+        const langSelector = document.getElementById('langSelector');
+        const langBtn = document.getElementById('langBtn');
+        const currentLangEl = document.getElementById('currentLang');
+        const langLinks = document.querySelectorAll('.lang-dropdown a');
+
+        // Toggle dropdown
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langSelector.classList.toggle('open');
+        });
+
+        // Close on outside click
+        document.addEventListener('click', () => {
+            langSelector.classList.remove('open');
+        });
+
+        // Select language
+        langLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = link.dataset.lang;
+
+                // Update active state
+                langLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Update button label
+                currentLangEl.textContent = lang;
+
+                // Close dropdown
+                langSelector.classList.remove('open');
+
+                // Handle RTL for Arabic
+                document.documentElement.dir = lang === 'AR' ? 'rtl' : 'ltr';
+                document.documentElement.lang = lang.toLowerCase();
+            });
+        });
     </script>
 </body>
 </html>

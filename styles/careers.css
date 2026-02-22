@@ -54,6 +54,7 @@ em { font-style: italic; }
 /* ========== LAYOUT ========== */
 .careers-page-main-wrapper {
     width: 100%;
+    background-color: #ffffff;
 }
 
 .panel {
@@ -271,7 +272,7 @@ h1.fullscreen {
 /* ========== FOOTER ========== */
 .footer {
     background-color: #ffffff;
-    border-top: 1px solid #e0e0e0;
+    border-top: none;
     padding: 40px 20px;
     text-align: center;
     color: #666;
@@ -424,7 +425,7 @@ h1.fullscreen {
 .jobs-grid {
     display: grid;
     gap: 0;
-    margin-bottom: 150px;
+    margin-bottom: 0;
     border-top: 1px solid #ccc;
 }
 
